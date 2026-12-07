@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore the Garden</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --navy: #142d46;
+  --navy2: #203f59;
+  --teal: #168c89;
+  --teal-light: #e7f3f0;
+  --cream: #f7f5ef;
+  --gold: #c5a66a;
+  --white: #ffffff;
+  --muted: #78828b;
+  --text: #293b4a;
+  --border: #e8e8e3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.site-wrapper {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* NAVBAR */
+
+.navbar {
+  min-height: 82px;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 3px 20px rgba(20,45,70,.06);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--navy);
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  border-radius: 11px;
+}
+
+.brand strong {
+  display: block;
+  font-size: 17px;
+  letter-spacing: 2px;
+  line-height: 1.4;
+}
+
+.brand small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1.3px;
+  color: var(--muted);
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.navbar nav a:hover {
+  color: var(--teal);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--navy);
+  font-size: 25px;
+}
+
+/* PAGE SYSTEM */
+
+.page {
+  display: none;
+  min-height: 65vh;
+  animation: fadeIn .35s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* BUTTONS */
+
+.btn {
+  border: none;
+  padding: 13px 21px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,.65);
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: white;
+}
+
+.btn-light {
+  background: #edf0f1;
+  color: var(--navy);
+}
+
+.btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* HOME HERO */
+
+.hero {
+  min-height: 560px;
+  padding: 80px 10%;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 50px;
+  background: linear-gradient(120deg, #142d46, #203f59);
+  color: white;
+  position: relative;
+}
+
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.07);
+  right: -100px;
+  bottom: -150px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2.2px;
+  font-weight: 800;
+  margin-bottom: 17px;
+}
+
+.eyebrow.dark {
+  color: var(--teal);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 61px);
+  line-height: 1.18;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+.hero h1 em {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.hero-content > p {
+  color: #d2dce4;
+  max-width: 500px;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-note {
+  margin-top: 28px;
+  font-size: 10px;
+  color: #c0ccd5;
+  letter-spacing: .5px;
+}
+
+.hero-visual {
+  min-height: 350px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.visual-card {
+  width: 245px;
+  height: 310px;
+  border-radius: 8px;
+  position: absolute;
+}
+
+.card-back {
+  background: var(--gold);
+  transform: rotate(9deg) translate(15px, 3px);
+  opacity: .8;
+}
+
+.card-front {
+  background: var(--cream);
+  color: var(--navy);
+  padding: 30px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.2);
+}
+
+.document-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: serif;
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+.visual-label {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.card-front h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  line-height: 1.35;
+  margin: 13px 0;
+}
+
+.visual-line {
+  width: 45px;
+  height: 3px;
+  background: var(--gold);
+  margin: 15px 0;
+}
+
+.card-front p {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.visual-stamp {
+  display: block;
+  margin-top: 24px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--navy);
+}
+
+.floating-badge {
+  position: absolute;
+  right: 0;
+  bottom: 18px;
+  background: white;
+  color: var(--navy);
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+/* INTRO AND FEATURES */
+
+.intro-section {
+  padding: 85px 9%;
+}
+
+.section-heading {
+  max-width: 650px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.section-heading h2,
+.about-content h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--navy);
+  font-size: 34px;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+}
+
+.feature-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 27px 22px;
+  border-radius: 8px;
+  min-height: 245px;
+  position: relative;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(20,45,70,.09);
+  border-color: var(--gold);
+}
+
+.feature-icon {
+  width: 45px;
+  height: 45px;
+  background: var(--teal-light);
+  color: var(--teal);
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 23px;
+  margin-bottom: 22px;
+}
+
+.feature-number {
+  position: absolute;
+  right: 20px;
+  top: 27px;
+  font-size: 11px;
+  color: #b5bfc4;
+}
+
+.feature-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--navy);
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.feature-link {
+  display: inline-block;
+  margin-top: 17px;
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* QUOTE */
+
+.quote-section {
+  padding: 65px 20px;
+  background: var(--teal-light);
+  text-align: center;
+}
+
+.quote-section > span {
+  font-family: Georgia, serif;
+  font-size: 60px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.quote-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+.quote-section p {
+  margin-top: 18px;
+  color: var(--teal);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+/* PAGE BANNER */
+
+.page-banner {
+  background: linear-gradient(120deg, var(--navy), var(--navy2));
+  padding: 65px 10%;
+  color: white;
+  text-align: center;
+}
+
+.page-banner h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  margin-bottom: 10px;
+}
+
+.page-banner p {
+  color: #d1dbe2;
+  font-size: 13px;
+}
+
+.content-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 25px 85px;
+}
+
+/* LIBRARY */
+
+.search-area {
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+.search-area input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: white;
+  padding: 15px 18px;
+  border-radius: 6px;
+  outline: none;
+  font-size: 12px;
+}
+
+.search-area input:focus,
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus {
+  border-color: var(--teal);
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 35px;
+}
+
+.category {
+  background: white;
+  color: var(--navy);
+  border: 1px solid var(--border);
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.category.active,
+.category:hover {
+  background: var(--navy);
+  color: white;
+}
+
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.article-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: .25s;
+}
+
+.article-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(20,45,70,.08);
+}
+
+.article-art {
+  height: 130px;
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 47px;
+}
+
+.article-info {
+  padding: 22px;
+}
+
+.article-tag {
+  font-size: 9px;
+  color: var(--teal);
+  letter-spacing: 1px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.article-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  color: var(--navy);
+  line-height: 1.4;
+  margin: 10px 0;
+}
+
+.article-info p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 18px;
+  border: none;
+  background: none;
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.no-result {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 45px;
+  color: var(--muted);
+}
+
+/* ISSUE CHECKER */
+
+.checker-container {
+  max-width: 700px;
+  padding: 55px 20px 80px;
+  margin: auto;
+}
+
+.checker-card {
+  background: white;
+  padding: 35px;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(20,45,70,.07);
+}
+
+.checker-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.checker-top span:last-child {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.progress-track {
+  height: 5px;
+  background: #edf0f1;
+  border-radius: 10px;
+  margin: 15px 0 35px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 25%;
+  background: var(--teal);
+  transition: .3s;
+}
+
+.question-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--navy);
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.question-description {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.answer-option {
+  display: block;
+  padding: 15px;
+  margin: 10px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.answer-option:hover {
+  border-color: var(--teal);
+  background: #f6fbfa;
+}
+
+.answer-option input {
+  margin-right: 10px;
+  accent-color: var(--teal);
+}
+
+.checker-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.checker-disclaimer {
+  color: var(--muted);
+  text-align: center;
+  font-size: 10px;
+  margin-top: 20px;
+}
+
+.result-box {
+  margin-top: 20px;
+  padding: 23px;
+  border-radius: 7px;
+  background: var(--teal-light);
+}
+
+.result-box h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.result-box p {
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+/* CONTRACT KIT */
+
+.product-layout {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  align-items: center;
+  gap: 75px;
+}
+
+.product-cover {
+  min-height: 420px;
+  max-width: 330px;
+  width: 100%;
+  margin: auto;
+  padding: 35px;
+  background: linear-gradient(150deg, #142d46, #27516a);
+  color: white;
+  box-shadow: 15px 18px 0 #d8c9a7, 0 20px 45px rgba(20,45,70,.2);
+  position: relative;
+}
+
+.cover-top {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.cover-symbol {
+  font-family: Georgia, serif;
+  font-size: 75px;
+  color: var(--gold);
+  margin-top: 55px;
+}
+
+.product-cover h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 31px;
+  line-height: 1.2;
+}
+
+.cover-divider {
+  width: 55px;
+  height: 3px;
+  background: var(--gold);
+  margin: 20px 0;
+}
+
+.product-cover p {
+  font-size: 10px;
+  color: #d8e0e6;
+}
+
+.product-cover > span {
+  display: block;
+  position: absolute;
+  bottom: 30px;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+.product-description h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  line-height: 1.3;
+  color: var(--navy);
+  margin-bottom: 15px;
+}
+
+.product-description > p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.product-description h3 {
+  color: var(--navy);
+  margin: 25px 0 10px;
+  font-size: 14px;
+}
+
+.check-list {
+  list-style: none;
+  margin-bottom: 25px;
+}
+
+.check-list li {
+  font-size: 12px;
+  color: var(--text);
+  padding: 7px 0;
+}
+
+.check-list li:before {
+  content: "✓";
+  color: var(--teal);
+  font-weight: 800;
+  margin-right: 10px;
+}
+
+.small-note {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 14px;
+  line-height: 1.7;
+}
+
+/* FORM */
+
+.form-container {
+  max-width: 620px;
+  margin: 55px auto 80px;
+  padding: 35px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 12px 35px rgba(20,45,70,.06);
+}
+
+.form-container label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 17px 0 8px;
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #fcfcfa;
+  padding: 13px;
+  border-radius: 5px;
+  outline: none;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.form-container textarea {
+  resize: vertical;
+}
+
+.form-container .btn {
+  margin-top: 23px;
+}
+
+.form-feedback {
+  margin-top: 15px;
+  padding: 13px;
+  background: var(--teal-light);
+  color: var(--navy);
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+/* ABOUT */
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: start;
+}
+
+.about-content p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 15px;
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1050px;
+  margin: 0 auto 80px;
+  padding: 0 25px;
+}
+
+.mission-grid > div {
+  background: white;
+  padding: 27px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+}
+
+.mission-grid span {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mission-grid h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--navy);
+  margin: 10px 0;
+}
+
+.mission-grid p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* POLICY */
+
+.policy-content {
+  max-width: 850px;
+}
+
+.policy-content h2 {
+  color: var(--navy);
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin: 25px 0 10px;
+}
+
+.policy-content p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* FOOTER */
+
+.footer {
+  background: #10263a;
+  color: white;
+  padding: 55px 9% 20px;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.footer-brand {
+  color: white;
+}
+
+.footer-brand .brand-icon {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.footer-brand small {
+  color: #aebbc5;
+}
+
+.footer-main > div:first-child > p {
+  color: #b4c0c9;
+  font-size: 11px;
+  max-width: 300px;
+  margin-top: 18px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links strong {
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.footer-links a {
+  color: #c5d0d8;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  color: #91a2af;
+  font-size: 9px;
+}
+
+/* MODAL */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(9,24,37,.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-card {
+  background: white;
+  width: 100%;
+  max-width: 650px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 38px;
+  border-radius: 9px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  border: none;
+  background: none;
+  font-size: 30px;
+  color: var(--navy);
+}
+
+.modal-card h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--navy);
+  font-size: 27px;
+  margin-bottom: 20px;
+}
+
+.modal-body {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+  margin-bottom: 25px;
+}
+
+.modal-body p {
+  margin-bottom: 15px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    padding: 65px 7%;
+  }
+
+  .navbar nav {
+    gap: 15px;
+  }
+
+  .navbar nav a {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    padding: 14px 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: white;
+    box-shadow: 0 10px 20px rgba(0,0,0,.08);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .navbar nav.show {
+    display: flex;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 55px 7%;
+    text-align: center;
+  }
+
+  .hero-content > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    min-height: 340px;
+  }
+
+  .floating-badge {
+    right: 5%;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  .feature-grid,
+  .article-grid,
+  .mission-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-banner {
+    padding: 50px 7%;
+  }
+
+  .page-banner h1 {
+    font-size: 35px;
+  }
+
+  .product-layout,
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .product-description h2 {
+    font-size: 25px;
+  }
+
+  .checker-card,
+  .form-container {
+    padding: 23px;
+  }
+
+  .footer-main,
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+  .footer-main {
+    gap: 30px;
+  }
+
+  .footer-bottom {
+    gap: 8px;
+  }
+}
+  </style>
+
+  
+</head>
+<body>
+  <div class="site-wrapper">
+
+  <header class="navbar">
+    <a href="#" class="brand" onclick="showPage('home'); return false;">
+      <span class="brand-icon">L</span>
+      <span>
+        <strong>LEGALMATE</strong>
+        <small>SMART PROTECTION FOR CREATIVE BUSINESS</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <nav id="mainNav">
+      <a href="#" onclick="showPage('home'); return false;">Home</a>
+      <a href="#" onclick="showPage('library'); return false;">Legal Library</a>
+      <a href="#" onclick="showPage('checker'); return false;">Issue Checker</a>
+      <a href="#" onclick="showPage('contract'); return false;">Contract Kit</a>
+      <a href="#" onclick="showPage('about'); return false;">Tentang</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">RUANG AMAN BAGI PEKERJA KREATIF</span>
+          <h1>Karya Kreatif,<br><em>Perlindungan Hukum</em><br>yang Lebih Baik.</h1>
+          <p>
+            Memahami hak, menyusun kesepakatan, dan mengenali risiko hukum
+            dalam pekerjaan kreatif kini menjadi lebih mudah.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-gold" onclick="showPage('library')">Jelajahi Legal Library</button>
+            <button class="btn btn-outline" onclick="showPage('checker')">Periksa Permasalahan</button>
+          </div>
+          <div class="hero-note">Pahami hakmu. Lindungi karyamu. Bangun kerja sama yang aman.</div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-card card-back"></div>
+          <div class="visual-card card-front">
+            <div class="document-icon">§</div>
+            <span class="visual-label">CREATIVE LEGAL GUIDE</span>
+            <h3>Kerja Kreatif<br>Lebih Terlindungi.</h3>
+            <div class="visual-line"></div>
+            <p>Pengetahuan hukum untuk setiap karya dan kolaborasi.</p>
+            <span class="visual-stamp">LEGALMATE</span>
+          </div>
+          <div class="floating-badge">✦ Hakmu Berharga</div>
+        </div>
+      </div>
+
+      <div class="intro-section">
+        <div class="section-heading">
+          <span class="eyebrow dark">KENALI LEGALMATE</span>
+          <h2>Hukum tidak harus terasa rumit.</h2>
+          <p>
+            LegalMate merupakan prototipe platform edukasi hukum yang dirancang
+            untuk membantu pekerja kreatif memahami aspek hukum dalam aktivitas
+            profesional mereka.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-card" onclick="showPage('library')">
+            <div class="feature-icon">▤</div>
+            <span class="feature-number">01</span>
+            <h3>Legal Library</h3>
+            <p>Pelajari informasi dasar tentang kontrak, pembayaran, hak cipta, dan kerja sama.</p>
+            <span class="feature-link">Baca artikel →</span>
+          </div>
+
+          <div class="feature-card" onclick="showPage('checker')">
+            <div class="feature-icon">⌕</div>
+            <span class="feature-number">02</span>
+            <h3>Issue Checker</h3>
+            <p>Kenali topik hukum yang mungkin berkaitan dengan permasalahan pekerjaanmu.</p>
+            <span class="feature-link">Mulai pemeriksaan →</span>
+          </div>
+
+          <div class="feature-card" onclick="showPage('contract')">
+            <div class="feature-icon">▧</div>
+            <span class="feature-number">03</span>
+            <h3>Creative Contract Kit</h3>
+            <p>Kenali dan gunakan contoh dokumen untuk membantu menyusun kesepakatan kerja.</p>
+            <span class="feature-link">Lihat produk →</span>
+          </div>
+
+          <div class="feature-card" onclick="showPage('request')">
+            <div class="feature-icon">✉</div>
+            <span class="feature-number">04</span>
+            <h3>Request Information</h3>
+            <p>Sampaikan topik informasi hukum yang ingin kamu ketahui lebih lanjut.</p>
+            <span class="feature-link">Isi formulir →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-section">
+        <span>“</span>
+        <h2>Setiap karya memiliki nilai.<br>Setiap kesepakatan layak dipahami.</h2>
+        <p>LEGALMATE — Smart Protection for Creative Business</p>
+      </div>
+    </section>
+
+    <!-- LEGAL LIBRARY -->
+    <section id="library" class="page">
+      <div class="page-banner">
+        <span class="eyebrow">PUSAT INFORMASI</span>
+        <h1>Legal Library</h1>
+        <p>Temukan pengetahuan hukum yang relevan dengan pekerjaan kreatifmu.</p>
+      </div>
+
+      <div class="content-container">
+        <div class="search-area">
+          <input type="text" id="articleSearch" placeholder="Cari artikel, misalnya hak cipta..." oninput="filterArticles()">
+        </div>
+
+        <div class="category-list">
+          <button class="category active" onclick="filterCategory('Semua', this)">Semua</button>
+          <button class="category" onclick="filterCategory('Kontrak', this)">Kontrak</button>
+          <button class="category" onclick="filterCategory('Hak Cipta', this)">Hak Cipta</button>
+          <button class="category" onclick="filterCategory('Pembayaran', this)">Pembayaran</button>
+          <button class="category" onclick="filterCategory('Kerja Sama', this)">Kerja Sama</button>
+        </div>
+
+        <div id="articleGrid" class="article-grid"></div>
+      </div>
+    </section>
+
+    <!-- ISSUE CHECKER -->
+    <section id="checker" class="page">
+      <div class="page-banner">
+        <span class="eyebrow">KENALI PERMASALAHANMU</span>
+        <h1>Issue Checker</h1>
+        <p>Jawab beberapa pertanyaan sederhana untuk menemukan topik hukum yang mungkin relevan.</p>
+      </div>
+
+      <div class="checker-container">
+        <div class="checker-card">
+          <div class="checker-top">
+            <span class="eyebrow dark">PEMERIKSAAN AWAL</span>
+            <span id="stepCounter">PERTANYAAN 1 DARI 4</span>
+          </div>
+
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+
+          <div id="questionArea"></div>
+
+          <div class="checker-actions">
+            <button id="backBtn" class="btn btn-light" onclick="previousQuestion()" disabled>Kembali</button>
+            <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()">Selanjutnya →</button>
+          </div>
+
+          <div id="checkerResult" class="result-box hidden"></div>
+        </div>
+
+        <p class="checker-disclaimer">
+          Fitur ini hanya memberikan informasi edukatif awal, bukan diagnosis hukum,
+          penilaian perkara, atau pengganti konsultasi dengan advokat.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTRACT KIT -->
+    <section id="contract" class="page">
+      <div class="page-banner">
+        <span class="eyebrow">PRODUK DIGITAL LEGALMATE</span>
+        <h1>Creative Contract Kit</h1>
+        <p>Perangkat bantu untuk memahami dan menyusun dokumen kesepakatan kerja kreatif.</p>
+      </div>
+
+      <div class="content-container">
+        <div class="product-layout">
+          <div class="product-cover">
+            <div class="cover-top">LEGALMATE PRESENTS</div>
+            <div class="cover-symbol">§</div>
+            <h2>CREATIVE<br>CONTRACT KIT</h2>
+            <div class="cover-divider"></div>
+            <p>Panduan dan template dokumen kerja kreatif</p>
+            <span>EDITION 01 — 2026</span>
+          </div>
+
+          <div class="product-description">
+            <span class="eyebrow dark">KENAPA PRODUK INI DIBUAT?</span>
+            <h2>Mulai kerja sama dengan kesepakatan yang lebih jelas.</h2>
+            <p>
+              Creative Contract Kit merupakan produk digital yang berisi contoh
+              dokumen dan panduan sederhana untuk membantu pekerja kreatif
+              memahami hal-hal penting sebelum memulai kerja sama.
+            </p>
+
+            <h3>Isi produk</h3>
+            <ul class="check-list">
+              <li>Contoh perjanjian jasa freelance.</li>
+              <li>Formulir project brief.</li>
+              <li>Ketentuan pembayaran dan ruang lingkup pekerjaan.</li>
+              <li>Ketentuan revisi dan pembatalan.</li>
+              <li>Dokumen serah terima hasil pekerjaan.</li>
+              <li>Panduan penggunaan dan catatan edukatif.</li>
+            </ul>
+
+            <button class="btn btn-primary" onclick="openKit()">Lihat Creative Contract Kit ↗</button>
+            <p class="small-note">Ganti tautan produk dengan tautan Google Drive milikmu sebelum website dipublikasikan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REQUEST INFORMATION -->
+    <section id="request" class="page">
+      <div class="page-banner">
+        <span class="eyebrow">SARAN DAN PERMINTAAN INFORMASI</span>
+        <h1>Request Information</h1>
+        <p>Sampaikan topik hukum yang ingin kamu pelajari lebih lanjut.</p>
+      </div>
+
+      <div class="form-container">
+        <form id="requestForm">
+          <label for="visitorName">Nama panggilan</label>
+          <input id="visitorName" type="text" placeholder="Masukkan nama panggilan" required>
+
+          <label for="visitorRole">Bidang pekerjaan</label>
+          <select id="visitorRole" required>
+            <option value="">Pilih bidang pekerjaan</option>
+            <option>Desain grafis</option>
+            <option>Fotografi dan videografi</option>
+            <option>Penulisan dan penerbitan</option>
+            <option>Ilustrasi dan seni</option>
+            <option>Pengelolaan media sosial</option>
+            <option>Usaha kreatif lainnya</option>
+          </select>
+
+          <label for="requestTopic">Topik yang ingin dipelajari</label>
+          <select id="requestTopic" required>
+            <option value="">Pilih topik</option>
+            <option>Perjanjian kerja freelance</option>
+            <option>Hak cipta dan kepemilikan karya</option>
+            <option>Pembayaran dan keterlambatan pembayaran</option>
+            <option>Pembatalan kerja sama</option>
+            <option>Perselisihan dengan klien</option>
+            <option>Topik lainnya</option>
+          </select>
+
+          <label for="requestMessage">Pesan atau pertanyaan umum</label>
+          <textarea id="requestMessage" rows="5" placeholder="Tuliskan topik yang ingin kamu pelajari (jangan masukkan data pribadi atau rahasia)."></textarea>
+
+          <button type="submit" class="btn btn-primary full-width">Kirim Permintaan</button>
+          <div id="formFeedback" class="form-feedback hidden"></div>
+        </form>
+
+        <p class="small-note">
+          Formulir ini hanya simulasi prototipe. Data tidak dikirim ke server
+          maupun disimpan sebagai permintaan konsultasi nyata.
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page">
+      <div class="page-banner">
+        <span class="eyebrow">TENTANG PLATFORM</span>
+        <h1>About LegalMate</h1>
+        <p>Mendekatkan pemahaman hukum dengan kehidupan pekerja kreatif.</p>
+      </div>
+
+      <div class="content-container about-content">
+        <div>
+          <span class="eyebrow dark">LATAR BELAKANG</span>
+          <h2>Kreativitas membutuhkan ruang untuk berkembang dan perlindungan.</h2>
+        </div>
+        <div>
+          <p>
+            Pekerja kreatif sering terlibat dalam berbagai bentuk kerja sama,
+            mulai dari pembuatan desain, fotografi, penulisan, hingga pengelolaan
+            media sosial. Dalam proses tersebut, dapat muncul persoalan mengenai
+            pembayaran, batas pekerjaan, revisi, pembatalan, dan penggunaan karya.
+          </p>
+          <p>
+            LegalMate hadir sebagai prototipe platform edukasi hukum yang
+            menyajikan informasi dasar dan perangkat bantu agar pekerja kreatif
+            lebih memahami aspek hukum dalam kegiatan profesionalnya.
+          </p>
+        </div>
+      </div>
+
+      <div class="mission-grid">
+        <div><span>01</span><h3>Edukatif</h3><p>Menyampaikan pengetahuan hukum dengan bahasa yang lebih mudah dipahami.</p></div>
+        <div><span>02</span><h3>Praktis</h3><p>Menyediakan informasi dan contoh dokumen yang dekat dengan kebutuhan pekerjaan kreatif.</p></div>
+        <div><span>03</span><h3>Preventif</h3><p>Mendorong pemahaman hak dan kewajiban sebelum muncul perselisihan.</p></div>
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+    <section id="privacy" class="page">
+      <div class="page-banner">
+        <span class="eyebrow">INFORMASI PENGGUNA</span>
+        <h1>Privacy & Disclaimer</h1>
+        <p>Ketahui batasan penggunaan dan perlindungan informasi dalam prototipe ini.</p>
+      </div>
+
+      <div class="content-container policy-content">
+        <h2>Kebijakan Privasi</h2>
+        <p>
+          LegalMate versi demonstrasi ini tidak memiliki sistem akun pengguna,
+          basis data, atau penyimpanan formulir. Informasi yang diketik pada
+          formulir hanya digunakan untuk menampilkan simulasi respons pada
+          halaman ini.
+        </p>
+
+        <h2>Batasan Informasi Hukum</h2>
+        <p>
+          Artikel dan materi dalam LegalMate disediakan untuk tujuan edukasi
+          umum. Informasi tersebut bukan pendapat hukum yang ditujukan untuk
+          menyelesaikan perkara tertentu.
+        </p>
+
+        <h2>Penggunaan Template</h2>
+        <p>
+          Contoh dokumen dalam Creative Contract Kit merupakan bahan edukasi
+          dan perlu disesuaikan dengan kebutuhan, keadaan, serta ketentuan
+          hukum yang berlaku. Pengguna disarankan meminta peninjauan profesional
+          sebelum menggunakan dokumen untuk transaksi nyata.
+        </p>
+
+        <h2>Disclaimer</h2>
+        <p>
+          LegalMate merupakan prototipe proyek edukasi dan bukan kantor hukum,
+          firma hukum, atau layanan konsultasi hukum profesional.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div>
+        <a href="#" class="brand footer-brand" onclick="showPage('home'); return false;">
+          <span class="brand-icon">L</span>
+          <span><strong>LEGALMATE</strong><small>SMART PROTECTION FOR CREATIVE BUSINESS</small></span>
+        </a>
+        <p>Memahami hukum, melindungi karya, dan membangun kerja sama yang lebih baik.</p>
+      </div>
+
+      <div class="footer-links">
+        <strong>Jelajahi</strong>
+        <a href="#" onclick="showPage('library'); return false;">Legal Library</a>
+        <a href="#" onclick="showPage('checker'); return false;">Issue Checker</a>
+        <a href="#" onclick="showPage('contract'); return false;">Contract Kit</a>
+        <a href="#" onclick="showPage('privacy'); return false;">Privasi & Disclaimer</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LEGALMATE. Prototipe edukasi hukum.</span>
+      <span>Made for creative minds.</span>
+    </div>
+  </footer>
+
+</div>
+
+<div id="articleModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <span id="modalCategory" class="eyebrow dark"></span>
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody" class="modal-body"></div>
+    <button class="btn btn-primary" onclick="closeModal()">Tutup Artikel</button>
+  </div>
+</div>
+
+  <script>
+    // =====================================
+// PENGATURAN WEBSITE
+// =====================================
+
+// Ganti dengan tautan Google Drive Creative Contract Kit milikmu.
+const CONTRACT_KIT_URL = "TEMPELKAN_LINK_GOOGLE_DRIVE_DI_SINI";
+
+
+// =====================================
+// NAVIGASI HALAMAN
+// =====================================
+
+function showPage(pageId) {
+  const pages = document.querySelectorAll(".page");
+
+  pages.forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  if (selectedPage) {
+    selectedPage.classList.add("active");
+  }
+
+  document.getElementById("mainNav").classList.remove("show");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+function toggleMenu() {
+  document.getElementById("mainNav").classList.toggle("show");
+}
+
+
+// =====================================
+// DATA ARTIKEL LEGAL LIBRARY
+// =====================================
+
+const articles = [
+  {
+    category: "Kontrak",
+    symbol: "§",
+    title: "Mengenal Perjanjian Kerja Freelance",
+    description: "Memahami pentingnya kesepakatan tertulis sebelum memulai pekerjaan dengan klien.",
+    body: [
+      "Pekerjaan freelance umumnya melibatkan kesepakatan antara pemberi kerja dan pekerja independen mengenai suatu layanan atau hasil pekerjaan.",
+      "Kesepakatan sebaiknya menjelaskan identitas para pihak, ruang lingkup pekerjaan, tenggat waktu, nilai pembayaran, cara pembayaran, serta hak dan kewajiban masing-masing pihak.",
+      "Dalam hukum perdata Indonesia, Pasal 1320 KUHPerdata mengatur syarat sahnya perjanjian. Sementara itu, Pasal 1338 KUHPerdata berkaitan dengan kekuatan mengikat perjanjian yang dibuat secara sah.",
+      "Dokumentasi kesepakatan membantu para pihak memiliki pemahaman yang sama dan dapat mengurangi risiko kesalahpahaman."
+    ]
+  },
+  {
+    category: "Hak Cipta",
+    symbol: "©",
+    title: "Memahami Hak Cipta atas Karya Kreatif",
+    description: "Mengenal perlindungan hukum terhadap karya desain, tulisan, fotografi, dan karya seni.",
+    body: [
+      "Hak cipta merupakan hak eksklusif pencipta yang timbul secara otomatis berdasarkan prinsip deklaratif setelah suatu ciptaan diwujudkan dalam bentuk nyata.",
+      "Di Indonesia, pengaturan hak cipta terdapat dalam Undang-Undang Nomor 28 Tahun 2014 tentang Hak Cipta.",
+      "Pekerja kreatif perlu memahami perbedaan antara pencipta, pemegang hak cipta, dan pihak yang memperoleh izin untuk menggunakan suatu karya.",
+      "Sebelum menyerahkan atau mengizinkan penggunaan karya, para pihak sebaiknya menjelaskan secara tertulis tujuan penggunaan, batas izin, jangka waktu, dan bentuk pemanfaatannya."
+    ]
+  },
+  {
+    category: "Pembayaran",
+    symbol: "Rp",
+    title: "Mengatur Sistem Pembayaran dengan Klien",
+    description: "Hal-hal yang perlu diperjelas agar pembayaran pekerjaan tidak menimbulkan kesalahpahaman.",
+    body: [
+      "Pembayaran merupakan salah satu bagian penting dalam hubungan kerja antara pekerja kreatif dan klien.",
+      "Sebelum pekerjaan dimulai, para pihak sebaiknya menyepakati jumlah biaya, metode pembayaran, jadwal pembayaran, serta ketentuan uang muka apabila digunakan.",
+      "Kesepakatan juga dapat menjelaskan tahapan pembayaran, misalnya pembayaran awal, pembayaran setelah tahap tertentu, dan pelunasan setelah pekerjaan diserahkan.",
+      "Simpan bukti komunikasi, tagihan, dan pembayaran sebagai dokumentasi apabila di kemudian hari muncul perbedaan pemahaman."
+    ]
+  },
+  {
+    category: "Kerja Sama",
+    symbol: "↔",
+    title: "Menentukan Ruang Lingkup Pekerjaan",
+    description: "Menghindari perbedaan ekspektasi mengenai hasil pekerjaan dan tanggung jawab.",
+    body: [
+      "Ruang lingkup pekerjaan menjelaskan apa yang harus dikerjakan, hasil apa yang harus diserahkan, dan batas tanggung jawab masing-masing pihak.",
+      "Contohnya, dalam pekerjaan desain grafis, kesepakatan dapat mencantumkan jumlah desain, ukuran, format berkas, tenggat waktu, dan jumlah revisi.",
+      "Ruang lingkup yang jelas membantu menghindari pekerjaan tambahan yang tidak termasuk dalam kesepakatan awal.",
+      "Apabila terdapat perubahan pekerjaan, para pihak sebaiknya membicarakan dan mendokumentasikan perubahan tersebut sebelum dilaksanakan."
+    ]
+  },
+  {
+    category: "Kontrak",
+    symbol: "✎",
+    title: "Pentingnya Ketentuan Revisi dalam Kontrak",
+    description: "Memahami cara mengatur revisi agar proses kerja tetap terarah.",
+    body: [
+      "Revisi merupakan bagian yang sering ditemukan dalam pekerjaan kreatif. Namun, tidak semua perubahan dapat dianggap sebagai revisi biasa.",
+      "Kesepakatan dapat menentukan jumlah revisi yang termasuk dalam biaya awal, batas waktu pengajuan revisi, serta biaya tambahan apabila terdapat perubahan besar.",
+      "Perlu dibedakan antara koreksi terhadap hasil yang belum sesuai dengan kesepakatan dan permintaan baru yang mengubah ruang lingkup pekerjaan.",
+      "Ketentuan yang jelas membantu klien dan pekerja kreatif memahami batas pekerjaan sejak awal."
+    ]
+  },
+  {
+    category: "Hak Cipta",
+    symbol: "✦",
+    title: "Penggunaan Karya oleh Klien",
+    description: "Mengapa izin penggunaan karya perlu dijelaskan dalam kesepakatan.",
+    body: [
+      "Penyerahan hasil pekerjaan tidak selalu berarti seluruh hak atas suatu karya otomatis berpindah kepada klien.",
+      "Para pihak perlu menjelaskan apakah klien memperoleh izin penggunaan atau terjadi pengalihan hak sesuai ketentuan hukum yang berlaku.",
+      "Kesepakatan dapat menjelaskan media penggunaan, tujuan pemanfaatan, jangka waktu, wilayah penggunaan, dan bentuk penggunaan karya.",
+      "Pengaturan tersebut membantu mengurangi risiko penggunaan karya di luar kesepakatan."
+    ]
+  },
+  {
+    category: "Kerja Sama",
+    symbol: "!",
+    title: "Mengantisipasi Pembatalan Kerja Sama",
+    description: "Hal yang sebaiknya dibicarakan apabila proyek tidak dapat dilanjutkan.",
+    body: [
+      "Pembatalan proyek dapat terjadi karena perubahan kebutuhan, kendala waktu, atau keadaan lain yang membuat pekerjaan tidak dapat diteruskan.",
+      "Para pihak dapat menyepakati prosedur pemberitahuan pembatalan, pembayaran atas pekerjaan yang sudah dilakukan, dan penyerahan hasil sementara.",
+      "Ketentuan pembatalan sebaiknya disusun secara jelas dan wajar serta tidak bertentangan dengan peraturan perundang-undangan.",
+      "Komunikasi tertulis mengenai pembatalan juga dapat membantu menjaga dokumentasi hubungan kerja."
+    ]
+  },
+  {
+    category: "Pembayaran",
+    symbol: "▤",
+    title: "Dokumentasi dalam Hubungan Kerja",
+    description: "Mengenal pentingnya menyimpan bukti kesepakatan dan komunikasi.",
+    body: [
+      "Dokumentasi merupakan bagian penting dalam hubungan profesional, terutama ketika pekerjaan dilakukan tanpa pertemuan langsung.",
+      "Dokumen yang dapat disimpan antara lain penawaran harga, persetujuan proyek, kontrak, tagihan, bukti pembayaran, dan komunikasi mengenai perubahan pekerjaan.",
+      "Dokumentasi dapat membantu para pihak mengingat kembali isi kesepakatan dan menjelaskan kronologi apabila muncul perselisihan.",
+      "Pastikan dokumen disimpan dengan aman dan informasi pribadi pihak lain tidak dibagikan tanpa dasar yang tepat."
+    ]
+  }
+];
+
+
+// =====================================
+// MENAMPILKAN ARTIKEL
+// =====================================
+
+let currentCategory = "Semua";
+
+function renderArticles() {
+  const grid = document.getElementById("articleGrid");
+  const searchValue = document
+    .getElementById("articleSearch")
+    .value
+    .toLowerCase();
+
+  const filtered = articles.filter(article => {
+    const matchesCategory =
+      currentCategory === "Semua" ||
+      article.category === currentCategory;
+
+    const matchesSearch =
+      article.title.toLowerCase().includes(searchValue) ||
+      article.description.toLowerCase().includes(searchValue) ||
+      article.category.toLowerCase().includes(searchValue);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="no-result">
+        <h3>Artikel tidak ditemukan</h3>
+        <p>Coba gunakan kata kunci atau kategori lainnya.</p>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(article => {
+    const originalIndex = articles.indexOf(article);
+
+    return `
+      <article class="article-card">
+        <div class="article-art">${article.symbol}</div>
+        <div class="article-info">
+          <span class="article-tag">${article.category}</span>
+          <h3>${article.title}</h3>
+          <p>${article.description}</p>
+          <button class="read-more" onclick="openArticle(${originalIndex})">
+            Baca selengkapnya →
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function filterArticles() {
+  renderArticles();
+}
+
+function filterCategory(category, button) {
+  currentCategory = category;
+
+  document.querySelectorAll(".category").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  renderArticles();
+}
+
+
+// =====================================
+// MODAL ARTIKEL
+// =====================================
+
+function openArticle(index) {
+  const article = articles[index];
+
+  document.getElementById("modalCategory").textContent =
+    article.category;
+
+  document.getElementById("modalTitle").textContent =
+    article.title;
+
+  document.getElementById("modalBody").innerHTML =
+    article.body.map(paragraph =>
+      `<p>${escapeHTML(paragraph)}</p>`
+    ).join("");
+
+  document.getElementById("articleModal").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("articleModal").classList.add("hidden");
+}
+
+document.getElementById("articleModal").addEventListener("click", function(event) {
+  if (event.target === this) {
+    closeModal();
+  }
+});
+
+function escapeHTML(text) {
+  return String(text).replace(/[&<>"']/g, character => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return entities[character];
+  });
+}
+
+
+// =====================================
+// ISSUE CHECKER
+// =====================================
+
+const questions = [
+  {
+    title: "Apa permasalahan yang sedang kamu hadapi?",
+    description: "Pilih satu topik yang paling mendekati keadaanmu.",
+    options: [
+      "Belum memiliki perjanjian tertulis dengan klien.",
+      "Mengalami masalah pembayaran pekerjaan.",
+      "Karya digunakan tanpa kejelasan izin.",
+      "Klien meminta pekerjaan tambahan di luar kesepakatan."
+    ]
+  },
+  {
+    title: "Apakah sebelumnya sudah ada kesepakatan?",
+    description: "Kesepakatan dapat dibuat secara tertulis maupun melalui komunikasi.",
+    options: [
+      "Sudah ada kontrak atau dokumen tertulis.",
+      "Hanya melalui pesan atau komunikasi lisan.",
+      "Belum ada kesepakatan yang jelas.",
+      "Saya belum yakin."
+    ]
+  },
+  {
+    title: "Apakah permasalahan tersebut sudah dibicarakan?",
+    description: "Pilih keadaan komunikasi yang paling sesuai.",
+    options: [
+      "Sudah dibicarakan, tetapi belum menemukan kesepakatan.",
+      "Sudah dibicarakan dan sedang mencari solusi.",
+      "Belum dibicarakan dengan pihak terkait.",
+      "Saya belum mengetahui langkah yang tepat."
+    ]
+  },
+  {
+    title: "Informasi apa yang paling ingin kamu pahami?",
+    description: "Pilih kebutuhan informasi yang paling sesuai.",
+    options: [
+      "Hak dan kewajiban para pihak.",
+      "Isi dan kekuatan perjanjian.",
+      "Perlindungan hak cipta.",
+      "Penyelesaian perselisihan."
+    ]
+  }
+];
+
+let currentQuestion = 0;
+let answers = [];
+
+function renderQuestion() {
+  const question = questions[currentQuestion];
+
+  document.getElementById("stepCounter").textContent =
+    `PERTANYAAN ${currentQuestion + 1} DARI ${questions.length}`;
+
+  document.getElementById("progressBar").style.width =
+    `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+  document.getElementById("questionArea").innerHTML = `
+    <h2 class="question-title">${question.title}</h2>
+    <p class="question-description">${question.description}</p>
+
+    <div class="answer-list">
+      ${question.options.map((option, index) => `
+        <label class="answer-option">
+          <input
+            type="radio"
+            name="checkerAnswer"
+            value="${index}"
+            ${answers[currentQuestion] === index ? "checked" : ""}
+          >
+          ${option}
+        </label>
+      `).join("")}
+    </div>
+  `;
+
+  document.getElementById("backBtn").disabled =
+    currentQuestion === 0;
+
+  document.getElementById("nextBtn").textContent =
+    currentQuestion === questions.length - 1
+      ? "Lihat Hasil"
+      : "Selanjutnya →";
+}
+
+function nextQuestion() {
+  const selected = document.querySelector(
+    'input[name="checkerAnswer"]:checked'
+  );
+
+  if (!selected) {
+    alert("Silakan pilih salah satu jawaban terlebih dahulu.");
+    return;
+  }
+
+  answers[currentQuestion] = Number(selected.value);
+
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    showCheckerResult();
+  }
+}
+
+function previousQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+}
+
+function showCheckerResult() {
+  const resultBox = document.getElementById("checkerResult");
+
+  const firstAnswer = answers[0];
+
+  let title = "";
+  let description = "";
+  let recommendation = "";
+
+  if (firstAnswer === 0) {
+    title = "Topik: Perjanjian Kerja Freelance";
+    description =
+      "Permasalahan yang kamu pilih berkaitan dengan kejelasan kesepakatan kerja. Dalam hubungan kerja freelance, para pihak sebaiknya memahami ruang lingkup pekerjaan, pembayaran, tenggat waktu, serta tanggung jawab masing-masing.";
+    recommendation =
+      "Pelajari artikel tentang perjanjian kerja freelance dan ruang lingkup pekerjaan di Legal Library.";
+  } else if (firstAnswer === 1) {
+    title = "Topik: Pembayaran dalam Kerja Sama";
+    description =
+      "Permasalahan yang kamu pilih berkaitan dengan kewajiban pembayaran. Penting untuk meninjau kembali kesepakatan mengenai nilai pekerjaan, jadwal pembayaran, dan bukti komunikasi.";
+    recommendation =
+      "Pelajari artikel tentang sistem pembayaran dan dokumentasi hubungan kerja.";
+  } else if (firstAnswer === 2) {
+    title = "Topik: Hak Cipta dan Penggunaan Karya";
+    description =
+      "Permasalahan yang kamu pilih berkaitan dengan penggunaan karya kreatif. Perlu dipahami siapa pencipta atau pemegang hak, serta apakah penggunaan karya telah memperoleh izin yang diperlukan.";
+    recommendation =
+      "Pelajari artikel tentang hak cipta dan penggunaan karya oleh klien.";
+  } else {
+    title = "Topik: Ruang Lingkup dan Perubahan Pekerjaan";
+    description =
+      "Permasalahan yang kamu pilih berkaitan dengan batas pekerjaan dan perubahan permintaan klien. Periksa kembali ruang lingkup yang disepakati dan dokumentasikan setiap perubahan.";
+    recommendation =
+      "Pelajari artikel tentang ruang lingkup pekerjaan dan ketentuan revisi.";
+  }
+
+  resultBox.innerHTML = `
+    <h3>${title}</h3>
+    <p>${description}</p>
+    <p><strong>Saran pembelajaran:</strong> ${recommendation}</p>
+    <p><strong>Jawaban tambahanmu:</strong></p>
+    <p>
+      Kesepakatan: ${questions[1].options[answers[1]]}<br>
+      Komunikasi: ${questions[2].options[answers[2]]}<br>
+      Informasi yang dibutuhkan: ${questions[3].options[answers[3]]}
+    </p>
+    <p>
+      Hasil ini merupakan panduan edukatif awal, bukan kesimpulan hukum
+      atau penilaian terhadap suatu perkara.
+    </p>
+    <button class="btn btn-primary" onclick="showPage('library')">
+      Buka Legal Library
+    </button>
+    <button class="btn btn-light" onclick="resetChecker()">
+      Ulangi Pemeriksaan
+    </button>
+  `;
+
+  document.getElementById("questionArea").classList.add("hidden");
+  document.querySelector(".checker-actions").classList.add("hidden");
+  resultBox.classList.remove("hidden");
+}
+
+function resetChecker() {
+  currentQuestion = 0;
+  answers = [];
+
+  document.getElementById("questionArea").classList.remove("hidden");
+  document.querySelector(".checker-actions").classList.remove("hidden");
+  document.getElementById("checkerResult").classList.add("hidden");
+
+  renderQuestion();
+}
+
+
+// =====================================
+// CREATIVE CONTRACT KIT
+// =====================================
+
+function openKit() {
+  if (
+    CONTRACT_KIT_URL ===
+    "TEMPELKAN_LINK_GOOGLE_DRIVE_DI_SINI"
+  ) {
+    alert(
+      "Tautan Creative Contract Kit belum dipasang. Silakan masukkan tautan Google Drive pada bagian pengaturan JavaScript."
+    );
+    return;
+  }
+
+  window.open(CONTRACT_KIT_URL, "_blank", "noopener,noreferrer");
+}
+
+
+// =====================================
+// FORMULIR PERMINTAAN INFORMASI
+// =====================================
+
+document.getElementById("requestForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("visitorName").value.trim();
+  const topic = document.getElementById("requestTopic").value;
+
+  const feedback = document.getElementById("formFeedback");
+
+  feedback.textContent =
+    `Terima kasih, ${name}! Permintaan mengenai "${topic}" berhasil disimulasikan. Pada versi demonstrasi ini, formulir tidak dikirim atau disimpan.`;
+
+  feedback.classList.remove("hidden");
+
+  this.reset();
+});
+
+
+// =====================================
+// INISIALISASI WEBSITE
+// =====================================
+
+renderArticles();
+renderQuestion();
+  </script>
+</body>
+</html>
