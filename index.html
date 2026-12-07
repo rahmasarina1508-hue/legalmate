@@ -4,1089 +4,1608 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LegalMate — Smart Protection for Creative Business</title>
+<title>LegalMate | Your Legal Companion</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
 :root {
-  --navy:#142d46;
-  --navy2:#203f59;
-  --teal:#168c89;
-  --gold:#c9a45c;
-  --cream:#f7f5ef;
-  --white:#fff;
-  --muted:#697786;
-  --line:#e6e8e5;
+  --navy: #142b45;
+  --navy2: #203d5c;
+  --gold: #c99b55;
+  --cream: #f7f5f0;
+  --white: #ffffff;
+  --text: #263445;
+  --muted: #718096;
+  --line: #e6e9ed;
+  --soft: #edf2f7;
+  --green: #397b68;
+  --shadow: 0 12px 35px rgba(20,43,69,.08);
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--navy);line-height:1.7}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.container{width:min(1120px,90%);margin:auto}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-header{position:sticky;top:0;z-index:50;background:#fffdf9ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:23px;font-weight:700;letter-spacing:-1px;color:var(--navy)}
-.logo span{color:var(--teal)}
-.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:600}
-.navlinks{display:flex;align-items:center;gap:20px}
-.navlinks button{background:none;border:0;color:var(--navy);font-weight:600;font-size:13px}
-.navlinks button:hover{color:var(--teal)}
-.menu{display:none;border:0;background:none;font-size:25px;color:var(--navy)}
+html { scroll-behavior: smooth; }
 
-.btn{border:0;border-radius:8px;padding:12px 20px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
-.btn-primary{background:var(--teal);color:white}
-.btn-primary:hover{background:#10716f;transform:translateY(-2px)}
-.btn-outline{border:1px solid #cbd5d5;color:var(--navy);background:transparent}
-.btn-gold{background:var(--gold);color:var(--navy)}
-
-.hero{padding:90px 0 85px;background:linear-gradient(120deg,#f7f5ef 55%,#e7f0eb 100%);overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
-.eyebrow{color:var(--teal);font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:20px}
-h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}
-h1{font-size:clamp(42px,5.4vw,67px);max-width:680px;letter-spacing:-1.8px}
-h1 em{color:var(--teal)}
-.hero p{color:var(--muted);font-size:16px;max-width:570px;margin:23px 0 28px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-.hero-note{font-size:12px!important;margin-top:20px!important}
-
-.hero-art{background:var(--navy);border-radius:25px;padding:34px;color:white;min-height:350px;position:relative;overflow:hidden;box-shadow:0 25px 60px #142d4625}
-.hero-art:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff30;border-radius:50%;right:-65px;top:-70px}
-.hero-art:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff25;border-radius:50%;right:-25px;top:-40px}
-.art-icon{font-size:55px;color:var(--gold);margin-bottom:30px}
-.art-title{font-family:'Playfair Display',serif;font-size:29px;max-width:260px}
-.art-caption{color:#cbd7df;font-size:13px;margin-top:15px}
-.art-line{height:1px;background:#ffffff30;margin:30px 0}
-.art-tags{display:flex;gap:9px;flex-wrap:wrap}
-.art-tags span{border:1px solid #ffffff40;border-radius:30px;padding:7px 12px;font-size:11px}
-
-section{padding:78px 0}
-.section-head{text-align:center;max-width:680px;margin:0 auto 42px}
-.section-head h2{font-size:36px;margin-bottom:13px}
-.section-head p{color:var(--muted)}
-.eyebrow.center{text-align:center}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.feature,.article,.info-card{background:white;border:1px solid var(--line);border-radius:15px;padding:25px}
-.feature-icon{width:48px;height:48px;background:#eaf4f1;border-radius:12px;display:grid;place-items:center;font-size:23px;margin-bottom:18px}
-.feature h3{font-size:20px;margin-bottom:9px}
-.feature p{color:var(--muted);font-size:13px}
-.soft{background:#eef2ed}
-.section-row{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}
-.section-row h2{font-size:34px}
-.section-row p{color:var(--muted);font-size:14px}
-
-.searchbar{display:flex;gap:10px;margin-bottom:24px}
-.searchbar input{flex:1;min-width:0}
-input,textarea,select{width:100%;border:1px solid #dce2df;border-radius:8px;background:#fff;padding:13px 14px;color:var(--navy);outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #168c8918}
-textarea{min-height:110px;resize:vertical}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
-.filter{padding:8px 15px;border:1px solid #dce2df;background:white;border-radius:30px;font-size:12px}
-.filter.active{background:var(--navy);color:white;border-color:var(--navy)}
-.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.article{cursor:pointer;transition:.2s}
-.article:hover{transform:translateY(-4px);box-shadow:0 12px 30px #142d4610}
-.article-tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--teal);font-weight:700}
-.article h3{font-size:19px;margin:12px 0}
-.article p{font-size:13px;color:var(--muted)}
-.read{display:inline-block;margin-top:18px;font-size:12px;font-weight:700;color:var(--teal)}
-
-.checker{background:var(--navy);color:white}
-.checker .section-head p{color:#c3d0da}
-.checker-box{background:white;color:var(--navy);max-width:760px;margin:auto;padding:32px;border-radius:16px}
-.progress{height:5px;background:#e9eeeb;border-radius:5px;margin-bottom:27px;overflow:hidden}
-.progress span{display:block;height:100%;width:25%;background:var(--teal);transition:.2s}
-.question{font-weight:700;font-size:19px;margin-bottom:18px}
-.choices{display:grid;gap:10px}
-.choice{padding:14px;border:1px solid var(--line);border-radius:9px;text-align:left;background:white;color:var(--navy)}
-.choice:hover,.choice.selected{border-color:var(--teal);background:#edf7f4}
-.checker-actions{display:flex;justify-content:space-between;gap:10px;margin-top:25px}
-.result{display:none;margin-top:22px;padding:18px;border-radius:10px;background:#edf7f4}
-
-.contract-box{background:white;border:1px solid var(--line);border-radius:20px;padding:35px;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}
-.contract-box h2{font-size:32px;margin:10px 0}
-.contract-box p{color:var(--muted);max-width:650px}
-.contract-icon{font-size:75px;color:var(--gold)}
-
-.request-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:start}
-.request-copy h2{font-size:36px;margin-bottom:15px}
-.request-copy p{color:var(--muted)}
-.form-card{background:white;padding:28px;border:1px solid var(--line);border-radius:15px}
-.form-group{margin-bottom:16px}
-.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
-.form-card .btn{width:100%}
-.form-note{font-size:11px;color:var(--muted);margin-top:12px}
-
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.info-card h3{font-size:21px;margin-bottom:12px}
-.info-card p,.info-card li{font-size:13px;color:var(--muted)}
-.info-card ul{padding-left:18px}
-
-/* CONTRACT TEMPLATE LIBRARY */
-
-.template-library{margin-top:65px;padding-top:55px;border-top:1px solid var(--line)}
-.template-heading{max-width:700px;margin-bottom:30px}
-.template-heading h2{font-size:35px;margin:10px 0}
-.template-heading p{color:var(--muted);font-size:14px}
-
-.template-tools{display:grid;grid-template-columns:1fr 220px;gap:12px;margin-bottom:25px}
-.template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-
-.template-card{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;transition:.25s}
-.template-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #142d4610;border-color:var(--teal)}
-.template-card-icon{width:50px;height:50px;background:#eaf4f1;display:grid;place-items:center;border-radius:12px;font-size:23px;margin-bottom:17px}
-.template-category{color:var(--teal);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.template-card h3{font-size:19px;margin:10px 0}
-.template-card p{color:var(--muted);font-size:13px;min-height:60px}
-.template-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-.template-actions .btn{font-size:11px;padding:10px 12px}
-.template-empty{background:white;border-radius:12px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
-.template-disclaimer{margin-top:25px;padding:17px;background:#eef2ed;border-radius:10px;color:var(--muted);font-size:12px}
-.template-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f5ef;border:1px solid var(--line);border-radius:9px;padding:20px;font-family:Arial,sans-serif;font-size:13px;line-height:1.8;color:var(--navy);max-height:50vh;overflow-y:auto}
-.template-count{font-size:12px;color:var(--muted);margin-bottom:15px}
-
-/* FOOTER AND MODAL */
-
-footer{background:#10253a;color:white;padding:45px 0 25px}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:35px;margin-bottom:35px}
-footer p,footer a{font-size:12px;color:#c2ced8}
-footer h3{font-size:18px;margin-bottom:12px}
-.footer-links{display:grid;gap:8px}
-.footer-bottom{border-top:1px solid #ffffff25;padding-top:20px;color:#aab9c6;font-size:11px}
-
-.modal{display:none;position:fixed;inset:0;background:#091725b8;z-index:100;align-items:center;justify-content:center;padding:20px}
-.modal.show{display:flex}
-.modal-content{background:white;border-radius:15px;max-width:680px;width:100%;padding:30px;max-height:85vh;overflow:auto}
-.modal-close{float:right;border:0;background:none;font-size:25px;color:var(--navy)}
-.modal-content h2{font-size:27px;margin:12px 0}
-.modal-content p{color:var(--muted);font-size:14px}
-.disclaimer{font-size:11px;color:var(--muted);margin-top:20px}
-.page{display:none}
-.page.active{display:block}
-
-@media(max-width:900px){
- .template-grid{grid-template-columns:repeat(2,1fr)}
- .navlinks{gap:12px}
- .navlinks button{font-size:11px}
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
 }
 
-@media(max-width:800px){
- .hero-grid,.request-grid,.about-grid{grid-template-columns:1fr}
- .hero-art{min-height:270px}
- .features,.article-grid{grid-template-columns:repeat(2,1fr)}
- .contract-box{grid-template-columns:1fr}
- .contract-icon{display:none}
- .footer-grid{grid-template-columns:1fr 1fr}
- .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:20px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
- .navlinks.open{display:flex}
- .menu{display:block}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
 }
 
-@media(max-width:520px){
- section{padding:58px 0}
- .features,.article-grid,.template-grid{grid-template-columns:1fr}
- .hero{padding:65px 0}
- .section-row{display:block}
- .section-row p{margin-top:10px}
- .checker-box{padding:20px}
- .footer-grid{grid-template-columns:1fr}
- .searchbar,.template-tools{grid-template-columns:1fr;display:grid}
- .template-heading h2{font-size:28px}
- .contract-box{padding:23px}
- .template-actions .btn{flex:1}
+.nav-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 15px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -.8px;
+}
+
+.logo span { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.nav-links button {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.nav-links button:hover,
+.nav-links button.active {
+  background: var(--soft);
+  color: var(--navy);
+}
+
+.nav-links .nav-cta {
+  background: var(--navy);
+  color: white;
+  padding: 10px 17px;
+}
+
+.nav-links .nav-cta:hover {
+  background: var(--gold);
+  color: white;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: var(--soft);
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--navy);
+  font-size: 20px;
+}
+
+.page { display: none; min-height: 75vh; }
+.page.active { display: block; }
+
+.container {
+  max-width: 1160px;
+  margin: auto;
+  padding: 65px 24px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 13px;
+}
+
+h1, h2, h3 {
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+h1, h2 { font-family: 'Playfair Display', serif; }
+
+h1 { font-size: clamp(38px, 6vw, 65px); }
+h2 { font-size: clamp(29px, 4vw, 42px); }
+h3 { font-size: 19px; }
+
+p { color: var(--muted); }
+
+.hero {
+  background: linear-gradient(120deg, #122941, #294b69);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "§";
+  position: absolute;
+  right: 8%;
+  top: -90px;
+  font-family: Georgia, serif;
+  font-size: 480px;
+  line-height: 1;
+  color: rgba(255,255,255,.035);
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: auto;
+  padding: 100px 24px 105px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 { color: white; max-width: 750px; }
+.hero p {
+  color: #d8e1e9;
+  max-width: 620px;
+  margin: 22px 0 30px;
+  font-size: 16px;
+}
+
+.hero .eyebrow { color: #e6c18b; }
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-weight: 700;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.btn-gold { background: var(--gold); color: white; }
+.btn-gold:hover { background: #b58542; transform: translateY(-2px); }
+.btn-light { background: white; color: var(--navy); }
+.btn-light:hover { background: var(--soft); }
+.btn-navy { background: var(--navy); color: white; }
+.btn-navy:hover { background: var(--navy2); }
+.btn-outline { background: transparent; border: 1px solid var(--line); color: var(--navy); }
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.section-heading p { max-width: 540px; margin-top: 10px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+  margin-top: -38px;
+  position: relative;
+  z-index: 2;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.stat-card strong {
+  display: block;
+  color: var(--navy);
+  font-size: 31px;
+}
+
+.stat-card span { color: var(--muted); font-size: 13px; }
+
+.feature-grid, .article-grid, .issue-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.feature-card, .article-card, .issue-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 25px;
+  transition: .25s;
+}
+
+.feature-card:hover, .article-card:hover, .issue-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #f5efe5;
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.feature-card h3, .article-card h3, .issue-card h3 { margin-bottom: 10px; }
+.feature-card p, .article-card p, .issue-card p { font-size: 13px; }
+
+.text-link {
+  display: inline-block;
+  margin-top: 17px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+  border: 0;
+  background: transparent;
+}
+
+.text-link:hover { color: var(--gold); }
+
+.soft-section { background: #eef1f3; }
+
+.search-area {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 28px 0 18px;
+}
+
+.search-area input, .search-area select,
+.form-control {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  padding: 13px 15px;
+  outline: none;
+  color: var(--text);
+}
+
+.search-area input { flex: 1; min-width: 220px; }
+.search-area select { min-width: 190px; }
+
+.search-area input:focus, .search-area select:focus,
+.form-control:focus { border-color: var(--gold); }
+
+.result-count { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+.category-tag {
+  display: inline-block;
+  background: #edf2f7;
+  color: var(--navy2);
+  border-radius: 30px;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 13px;
+}
+
+.article-card { display: flex; flex-direction: column; align-items: flex-start; }
+.article-card p { flex: 1; }
+
+.article-number {
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.empty-state {
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+  grid-column: 1/-1;
+}
+
+.issue-intro {
+  background: #eaf0f4;
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 25px 0 30px;
+}
+
+.issue-card {
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  color: inherit;
+}
+
+.issue-card .feature-icon { margin-bottom: 14px; }
+
+.issue-detail {
+  display: none;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 30px;
+  margin-top: 28px;
+  box-shadow: var(--shadow);
+}
+
+.issue-detail.show { display: block; }
+
+.detail-section { margin-top: 23px; }
+.detail-section h3 { font-size: 16px; margin-bottom: 8px; }
+.detail-section p { font-size: 14px; }
+.detail-section ul { padding-left: 20px; color: var(--muted); font-size: 14px; }
+.detail-section li { margin: 7px 0; }
+
+.notice {
+  background: #fff8e9;
+  border: 1px solid #f0dfbb;
+  color: #765b2d;
+  border-radius: 9px;
+  padding: 15px;
+  font-size: 12px;
+  margin-top: 22px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  background: rgba(12,27,43,.7);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal.show {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.modal-box {
+  width: min(760px,100%);
+  background: white;
+  border-radius: 14px;
+  padding: 32px;
+  margin: 35px auto;
+  position: relative;
+}
+
+.close-modal {
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  border: 0;
+  background: var(--soft);
+  color: var(--navy);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.modal-box h2 { padding-right: 35px; font-size: 29px; }
+.modal-content { margin-top: 22px; }
+.modal-content p { margin: 12px 0; font-size: 14px; }
+.modal-content h3 { margin-top: 20px; font-size: 16px; }
+.modal-content ul { padding-left: 22px; color: var(--muted); font-size: 14px; }
+.modal-content li { margin: 7px 0; }
+
+.about-panel {
+  background: var(--navy);
+  border-radius: 15px;
+  color: white;
+  padding: 38px;
+}
+
+.about-panel h2 { color: white; margin-bottom: 16px; }
+.about-panel p { color: #d5e0e9; }
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.value-card {
+  background: white;
+  padding: 23px;
+  border-radius: 10px;
+}
+.value-card h3 { margin-bottom: 8px; }
+.value-card p { font-size: 13px; }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.contact-form {
+  background: white;
+  padding: 27px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.contact-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 14px 0 6px;
+}
+
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  outline: none;
+}
+
+.contact-form textarea { min-height: 120px; resize: vertical; }
+
+.footer {
+  background: #10243a;
+  color: white;
+  padding: 40px 24px;
+}
+
+.footer-inner {
+  max-width: 1160px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.footer p { color: #b8c5d1; font-size: 12px; max-width: 480px; margin-top: 10px; }
+.footer strong { color: white; }
+
+.disclaimer {
+  background: #f0eee8;
+  padding: 22px 24px;
+  text-align: center;
+  color: #6d6b64;
+  font-size: 11px;
+}
+
+@media(max-width:850px) {
+  .feature-grid, .article-grid, .issue-grid { grid-template-columns: repeat(2,1fr); }
+  .nav-inner { flex-wrap: wrap; }
+  .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; }
+  .nav-links.open { display: flex; }
+  .nav-links button { text-align: left; }
+  .menu-toggle { display: block; }
+}
+
+@media(max-width:600px) {
+  .container { padding: 45px 18px; }
+  .hero-content { padding: 75px 20px 85px; }
+  .stats, .feature-grid, .article-grid, .issue-grid,
+  .about-values, .contact-grid { grid-template-columns: 1fr; }
+  .stats { margin: 18px; }
+  .section-heading { display: block; }
+  .modal-box { padding: 23px; }
+  .about-panel { padding: 25px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
- <div class="container nav">
-  <a class="logo" href="#" onclick="showPage('home')">LEGAL<span>MATE</span><small>SMART PROTECTION FOR CREATIVE BUSINESS</small></a>
-  <button class="menu" onclick="toggleMenu()" aria-label="Buka menu">☰</button>
-  <nav class="navlinks" id="navlinks">
-   <button onclick="showPage('home')">Home</button>
-   <button onclick="showPage('library')">Legal Library</button>
-   <button onclick="showPage('checker')">Issue Checker</button>
-   <button onclick="showPage('contract')">Contract Kit</button>
-   <button onclick="showPage('about')">Tentang</button>
-   <button class="btn btn-primary" onclick="showPage('request')">Hubungi Kami</button>
-  </nav>
- </div>
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="showPage('home');return false;">Legal<span>Mate.</span></a>
+
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Buka menu">☰</button>
+
+    <nav class="nav-links" id="navlinks">
+      <button class="active" data-page="home" onclick="showPage('home')">Home</button>
+      <button data-page="library" onclick="showPage('library')">Legal Library</button>
+      <button data-page="checker" onclick="showPage('checker')">Issue Checker</button>
+      <button data-page="about" onclick="showPage('about')">About</button>
+      <button data-page="contact" onclick="showPage('contact')">Contact</button>
+      <button class="nav-cta" data-page="checker" onclick="showPage('checker')">Explore LegalMate</button>
+    </nav>
+  </div>
 </header>
 
-<main>
-
 <!-- HOME -->
-
-<div class="page active" id="home">
- <section class="hero">
-  <div class="container hero-grid">
-   <div>
-    <div class="eyebrow">Ruang aman bagi pekerja kreatif</div>
-    <h1>Karya Kreatif,<br><em>Perlindungan Hukum</em><br>yang Lebih Baik.</h1>
-    <p>Memahami hak, menyusun kesepakatan, dan mengenali risiko hukum dalam pekerjaan kreatif kini menjadi lebih mudah.</p>
-    <div class="hero-actions">
-     <button class="btn btn-primary" onclick="showPage('library')">Jelajahi Legal Library →</button>
-     <button class="btn btn-outline" onclick="showPage('checker')">Periksa Permasalahan</button>
+<main id="home" class="page active">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Your Legal Knowledge Companion</div>
+      <h1>Understand Your Rights. Protect Your Creativity.</h1>
+      <p>
+        LegalMate merupakan platform edukasi hukum yang membantu kreator,
+        pekerja kreatif, freelancer, dan masyarakat umum memahami persoalan
+        hukum dalam aktivitas sehari-hari melalui informasi yang lebih mudah
+        dipahami dan langkah penyelesaian yang terarah.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn btn-gold" onclick="showPage('library')">Explore Legal Library →</button>
+        <button class="btn btn-light" onclick="showPage('checker')">Find Legal Solutions</button>
+      </div>
     </div>
-    <p class="hero-note">Pahami hakmu. Lindungi karyamu. Bangun kerja sama yang aman.</p>
-   </div>
-   <div class="hero-art">
-    <div class="art-icon">§</div>
-    <div class="eyebrow" style="color:#d9bd7b">Creative Legal Guide</div>
-    <div class="art-title">Kerja Kreatif Lebih Terlindungi.</div>
-    <div class="art-caption">Pengetahuan hukum untuk setiap karya dan kolaborasi.</div>
-    <div class="art-line"></div>
-    <div class="art-tags"><span>Hak Cipta</span><span>Kontrak</span><span>Freelance</span></div>
-   </div>
-  </div>
- </section>
+  </section>
 
- <section>
-  <div class="container">
-   <div class="section-head">
-    <div class="eyebrow center">Kenali LegalMate</div>
-    <h2>Hukum tidak harus terasa rumit.</h2>
-    <p>LegalMate merupakan prototipe platform edukasi hukum yang dirancang untuk membantu pekerja kreatif memahami aspek hukum dalam aktivitas profesional mereka.</p>
-   </div>
-   <div class="features">
-    <div class="feature"><div class="feature-icon">📚</div><h3>Legal Library</h3><p>Artikel edukasi seputar kontrak, pembayaran, hak cipta, dan perlindungan karya kreatif.</p></div>
-    <div class="feature"><div class="feature-icon">🔎</div><h3>Issue Checker</h3><p>Kenali gambaran awal permasalahan hukum melalui pertanyaan sederhana dan informatif.</p></div>
-    <div class="feature"><div class="feature-icon">📄</div><h3>Contract Kit</h3><p>Kenali dan gunakan contoh dokumen dasar untuk membantu menyusun kesepakatan kerja.</p></div>
-   </div>
-  </div>
- </section>
-
- <section class="soft">
-  <div class="container section-head">
-   <div class="eyebrow center">Mulai dari sini</div>
-   <h2>Perlindungan dimulai dari pemahaman.</h2>
-   <p>Jelajahi informasi hukum, kenali potensi risiko, dan pelajari pentingnya kesepakatan tertulis sebelum memulai proyek.</p>
-   <div class="hero-actions" style="justify-content:center;margin-top:25px">
-    <button class="btn btn-primary" onclick="showPage('library')">Baca Artikel</button>
-    <button class="btn btn-outline" onclick="showPage('contract')">Lihat Contract Kit</button>
-   </div>
-  </div>
- </section>
-</div>
-
-<!-- LEGAL LIBRARY -->
-
-<div class="page" id="library">
- <section>
-  <div class="container">
-   <div class="section-row">
-    <div><div class="eyebrow">Pusat pengetahuan</div><h2>Legal Library</h2><p>Pelajari dasar-dasar hukum dalam pekerjaan kreatif.</p></div>
-   </div>
-   <div class="searchbar"><input id="articleSearch" placeholder="Cari artikel, misalnya hak cipta..." oninput="renderArticles()"></div>
-   <div class="filters" id="filters">
-    <button class="filter active" onclick="setFilter('Semua',this)">Semua</button>
-    <button class="filter" onclick="setFilter('Kontrak',this)">Kontrak</button>
-    <button class="filter" onclick="setFilter('Hak Cipta',this)">Hak Cipta</button>
-    <button class="filter" onclick="setFilter('Pembayaran',this)">Pembayaran</button>
-    <button class="filter" onclick="setFilter('Sengketa',this)">Sengketa</button>
-   </div>
-   <div class="article-grid" id="articleGrid"></div>
-  </div>
- </section>
-</div>
-
-<!-- ISSUE CHECKER -->
-
-<div class="page" id="checker">
- <section class="checker">
-  <div class="container">
-   <div class="section-head">
-    <div class="eyebrow center" style="color:#d9bd7b">Kenali risiko awal</div>
-    <h2>Issue Checker</h2>
-    <p>Jawab pertanyaan berikut untuk memperoleh informasi awal mengenai situasi pekerjaan kreatifmu.</p>
-   </div>
-   <div class="checker-box">
-    <div class="progress"><span id="progress"></span></div>
-    <div id="questionArea"></div>
-    <div class="checker-actions">
-     <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()" disabled>Kembali</button>
-     <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Selanjutnya →</button>
+  <div class="container" style="padding-top:0">
+    <div class="stats">
+      <div class="stat-card">
+        <strong>50</strong>
+        <span>Artikel edukasi hukum</span>
+      </div>
+      <div class="stat-card">
+        <strong>6</strong>
+        <span>Kategori pembahasan</span>
+      </div>
+      <div class="stat-card">
+        <strong>24/7</strong>
+        <span>Akses informasi digital</span>
+      </div>
     </div>
-    <div class="result" id="checkerResult"></div>
-    <p class="disclaimer">Fitur ini hanya bersifat edukatif dan bukan pemeriksaan hukum profesional atau pendapat hukum individual.</p>
-   </div>
   </div>
- </section>
-</div>
 
-<!-- CONTRACT KIT + TEMPLATE LIBRARY -->
-
-<div class="page" id="contract">
- <section>
-  <div class="container">
-
-   <div class="eyebrow">Dokumen pendukung</div>
-
-   <div class="contract-box">
-    <div>
-     <div class="eyebrow">Creative Legal Protection</div>
-     <h2>Creative Contract Kit</h2>
-     <p>Seperangkat contoh dokumen edukatif untuk membantu pekerja kreatif memahami struktur kesepakatan kerja, ruang lingkup pekerjaan, pembayaran, revisi, pembatalan, dan penggunaan hasil karya.</p>
-     <ul style="padding-left:19px;margin:18px 0;color:var(--muted);font-size:13px">
-      <li>Contoh perjanjian jasa freelance</li>
-      <li>Project brief dan ruang lingkup pekerjaan</li>
-      <li>Ketentuan pembayaran dan revisi</li>
-      <li>Dokumen serah terima pekerjaan</li>
-     </ul>
-     <button class="btn btn-primary" onclick="document.getElementById('templateLibrary').scrollIntoView({behavior:'smooth'})">Jelajahi Template ↓</button>
-     <p class="disclaimer">Dokumen merupakan contoh edukatif yang perlu disesuaikan dengan kebutuhan dan ditinjau sebelum digunakan.</p>
-    </div>
-    <div class="contract-icon">▤</div>
-   </div>
-
-   <!-- CONTRACT TEMPLATE LIBRARY -->
-
-   <div class="template-library" id="templateLibrary">
-
-    <div class="template-heading">
-     <div class="eyebrow">Document Center</div>
-     <h2>Contract Template Library</h2>
-     <p>Temukan contoh dokumen yang dapat membantu mengatur hubungan kerja, pembayaran, dan perlindungan karya kreatif.</p>
+  <section class="container">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">What We Offer</div>
+        <h2>Explore LegalMate</h2>
+        <p>Temukan informasi dan panduan awal untuk mengenali persoalan hukum yang mungkin kamu hadapi.</p>
+      </div>
     </div>
 
-    <div class="template-tools">
-     <input type="search" id="templateSearch" placeholder="⌕ Cari nama template..." oninput="renderContractTemplates()">
-     <select id="templateCategory" onchange="renderContractTemplates()">
-      <option value="Semua">Semua Kategori</option>
-      <option value="Kontrak">Kontrak</option>
-      <option value="Proyek">Proyek</option>
-      <option value="Pembayaran">Pembayaran</option>
-      <option value="Dokumen">Dokumen</option>
-      <option value="Hak Cipta">Hak Cipta</option>
-     </select>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>Legal Library</h3>
+        <p>Kumpulan 50 artikel edukasi hukum yang membahas hak, kewajiban, perjanjian, kekayaan intelektual, dan berbagai persoalan hukum lainnya.</p>
+        <button class="text-link" onclick="showPage('library')">Explore Articles →</button>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚖️</div>
+        <h3>Issue Checker</h3>
+        <p>Kenali masalah hukum melalui pilihan kasus. Dapatkan gambaran persoalan, aspek hukum, bukti yang perlu disiapkan, dan langkah penyelesaian.</p>
+        <button class="text-link" onclick="showPage('checker')">Check Your Issue →</button>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Legal Awareness</h3>
+        <p>Meningkatkan kesadaran hukum agar masyarakat lebih berhati-hati sebelum membuat kesepakatan, menggunakan karya, atau melakukan transaksi.</p>
+        <button class="text-link" onclick="showPage('about')">Learn More →</button>
+      </div>
     </div>
+  </section>
 
-    <div class="template-count" id="templateCount"></div>
-    <div class="template-grid" id="templateGrid"></div>
-
-    <div class="template-disclaimer">
-     <strong>Catatan hukum:</strong> Seluruh template merupakan contoh edukatif, bukan dokumen hukum yang dijamin sesuai untuk setiap keadaan. Lengkapi identitas, ruang lingkup, hak dan kewajiban, serta ketentuan lain berdasarkan kesepakatan. Lakukan peninjauan sebelum digunakan.
+  <section class="soft-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Start Here</div>
+          <h2>Knowledge Before Action</h2>
+          <p>Memahami persoalan merupakan langkah awal untuk menentukan tindakan yang tepat.</p>
+        </div>
+      </div>
+      <div class="about-panel">
+        <h2>Jangan biarkan ketidaktahuan membuat hakmu terabaikan.</h2>
+        <p>
+          Dalam kegiatan kreatif maupun kehidupan sehari-hari, persoalan hukum
+          dapat muncul dari penggunaan karya tanpa izin, keterlambatan pembayaran,
+          kesepakatan yang tidak jelas, hingga penyalahgunaan identitas.
+          LegalMate hadir sebagai sarana edukasi untuk membantu mengenali
+          risiko dan memahami pilihan penyelesaian.
+        </p>
+        <br>
+        <button class="btn btn-gold" onclick="showPage('checker')">Start Exploring →</button>
+      </div>
     </div>
-
-   </div>
-  </div>
- </section>
-</div>
-
-<!-- REQUEST -->
-
-<div class="page" id="request">
- <section>
-  <div class="container request-grid">
-   <div class="request-copy">
-    <div class="eyebrow">Terhubung dengan kami</div>
-    <h2>Butuh informasi lebih lanjut?</h2>
-    <p>Gunakan formulir ini untuk menyampaikan pertanyaan umum, masukan, atau minat terhadap pengembangan LegalMate.</p>
-    <p style="margin-top:20px;font-size:13px">Jangan mengirimkan data pribadi sensitif, dokumen rahasia, atau informasi perkara yang bersifat rahasia melalui formulir prototipe ini.</p>
-   </div>
-   <form class="form-card" onsubmit="submitRequest(event)">
-    <div class="form-group"><label>Nama</label><input required placeholder="Masukkan nama"></div>
-    <div class="form-group"><label>Email</label><input type="email" required placeholder="nama@email.com"></div>
-    <div class="form-group"><label>Topik</label><select required><option value="">Pilih topik</option><option>Informasi LegalMate</option><option>Creative Contract Kit</option><option>Masukan dan saran</option><option>Kolaborasi</option></select></div>
-    <div class="form-group"><label>Pesan</label><textarea required placeholder="Tuliskan pertanyaan atau pesan umum..."></textarea></div>
-    <button class="btn btn-primary" type="submit">Kirim Pesan</button>
-    <p class="form-note">Formulir demonstrasi: data tidak dikirim atau disimpan ke server.</p>
-   </form>
-  </div>
- </section>
-</div>
-
-<!-- ABOUT -->
-
-<div class="page" id="about">
- <section>
-  <div class="container">
-   <div class="section-head"><div class="eyebrow center">Tentang platform</div><h2>Mengenal LegalMate</h2><p>Smart Protection for Creative Business.</p></div>
-   <div class="about-grid">
-    <div class="info-card"><h3>Tujuan LegalMate</h3><p>LegalMate dikembangkan sebagai prototipe edukasi hukum yang membantu pekerja kreatif mengenali persoalan dasar dalam hubungan kerja profesional, khususnya mengenai kesepakatan, pembayaran, revisi, pembatalan, dan hak cipta.</p></div>
-    <div class="info-card"><h3>Siapa yang dapat menggunakan?</h3><p>Platform ini ditujukan sebagai sumber informasi awal bagi freelancer, desainer, fotografer, ilustrator, penulis, editor, pengelola media sosial, dan pelaku usaha kreatif.</p></div>
-    <div class="info-card"><h3>Prinsip penggunaan</h3><ul><li>Informasi disampaikan secara sederhana.</li><li>Pengguna didorong memahami hak dan kewajibannya.</li><li>Dokumen contoh perlu disesuaikan sebelum digunakan.</li></ul></div>
-    <div class="info-card"><h3>Batasan layanan</h3><p>LegalMate merupakan prototipe edukasi, bukan kantor hukum, bukan layanan konsultasi hukum resmi, dan tidak menggantikan nasihat advokat atau profesional hukum yang berwenang.</p></div>
-   </div>
-  </div>
- </section>
-
- <section class="soft" id="privacy">
-  <div class="container">
-   <div class="section-head"><div class="eyebrow center">Privasi dan penggunaan</div><h2>Privasi & Disclaimer</h2></div>
-   <div class="info-card">
-    <h3>Perlindungan informasi</h3>
-    <p>Formulir pada prototipe ini hanya simulasi dan tidak mengirimkan data ke server. Hindari memasukkan informasi pribadi sensitif, kata sandi, data keuangan, atau dokumen rahasia.</p>
-    <h3 style="margin-top:22px">Disclaimer hukum</h3>
-    <p>Artikel, pemeriksaan awal, dan dokumen contoh disediakan untuk tujuan edukasi umum. Informasi pada platform bukan pendapat hukum individual. Untuk menghadapi persoalan hukum konkret, pengguna perlu berkonsultasi dengan advokat atau profesional hukum yang berwenang.</p>
-   </div>
-  </div>
- </section>
-</div>
-
+  </section>
 </main>
 
-<!-- FOOTER -->
+<!-- LEGAL LIBRARY -->
+<section id="library" class="page">
+  <div class="container">
+    <div class="eyebrow">Knowledge Center</div>
+    <h2>Legal Library</h2>
+    <p style="max-width:650px;margin-top:12px">
+      Jelajahi 50 artikel edukasi hukum. Gunakan kolom pencarian atau filter
+      kategori untuk menemukan pembahasan yang sesuai dengan kebutuhanmu.
+    </p>
 
-<footer>
- <div class="container">
-  <div class="footer-grid">
-   <div><h3>LEGALMATE</h3><p>Smart Protection for Creative Business. Membantu pekerja kreatif memahami dasar perlindungan hukum dalam aktivitas profesional.</p></div>
-   <div><h3>Jelajahi</h3><div class="footer-links">
-    <a href="#" onclick="showPage('library');return false">Legal Library</a>
-    <a href="#" onclick="showPage('checker');return false">Issue Checker</a>
-    <a href="#" onclick="showPage('contract');return false">Creative Contract Kit</a>
-   </div></div>
-   <div><h3>Informasi</h3><div class="footer-links">
-    <a href="#" onclick="showPage('about');return false">Tentang LegalMate</a>
-    <a href="#" onclick="showPage('about');setTimeout(()=>document.getElementById('privacy').scrollIntoView(),100);return false">Privasi & Disclaimer</a>
-    <a href="#" onclick="showPage('request');return false">Hubungi Kami</a>
-   </div></div>
+    <div class="search-area">
+      <input id="articleSearch" type="search" placeholder="Cari artikel, contoh: hak cipta, kontrak, penipuan..." oninput="renderArticles()">
+      <select id="categoryFilter" onchange="renderArticles()">
+        <option value="all">Semua Kategori</option>
+        <option value="Kontrak dan Perjanjian">Kontrak dan Perjanjian</option>
+        <option value="Hak Kekayaan Intelektual">Hak Kekayaan Intelektual</option>
+        <option value="Bisnis dan Transaksi">Bisnis dan Transaksi</option>
+        <option value="Perlindungan Konsumen">Perlindungan Konsumen</option>
+        <option value="Hukum Digital">Hukum Digital</option>
+        <option value="Dasar Hukum">Dasar Hukum</option>
+      </select>
+    </div>
+
+    <div class="result-count" id="resultCount">Memuat artikel...</div>
+    <div class="article-grid" id="articleGrid"></div>
   </div>
-  <div class="footer-bottom">© 2026 LegalMate. Prototipe platform edukasi hukum. Seluruh informasi ditujukan untuk tujuan edukatif.</div>
- </div>
+</section>
+
+<!-- ISSUE CHECKER -->
+<section id="checker" class="page">
+  <div class="container">
+    <div class="eyebrow">Legal Problem Guide</div>
+    <h2>Issue Checker</h2>
+    <p style="max-width:700px;margin-top:12px">
+      Pilih situasi yang paling mendekati permasalahanmu. LegalMate akan
+      memberikan penjelasan awal, aspek hukum yang perlu diperhatikan,
+      bukti yang sebaiknya disimpan, dan langkah penyelesaian yang dapat
+      dipertimbangkan.
+    </p>
+
+    <div class="issue-intro">
+      <strong>Bagaimana cara menggunakannya?</strong>
+      <p style="margin-top:5px;font-size:13px">
+        Pilih salah satu kategori kasus di bawah ini. Baca penjelasan dan
+        langkah penyelesaiannya secara menyeluruh. Jika kasusmu memiliki
+        keadaan khusus, jangan langsung menyimpulkan bahwa hasilnya pasti
+        sama dengan contoh yang tersedia.
+      </p>
+    </div>
+
+    <div class="issue-grid" id="issueGrid"></div>
+
+    <div class="issue-detail" id="issueDetail">
+      <div id="issueDetailContent"></div>
+      <button class="btn btn-outline" style="margin-top:25px" onclick="closeIssue()">Tutup Pembahasan</button>
+    </div>
+
+    <div class="notice">
+      <strong>Catatan penting:</strong> Issue Checker merupakan sarana edukasi
+      dan identifikasi awal, bukan pemeriksaan perkara atau pendapat hukum
+      profesional. Untuk sengketa yang serius, ancaman, kerugian besar, atau
+      proses hukum yang sedang berjalan, mintalah bantuan advokat atau
+      lembaga bantuan hukum.
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <div class="container">
+    <div class="eyebrow">About LegalMate</div>
+    <h2>Making Legal Knowledge More Accessible</h2>
+    <p style="max-width:720px;margin-top:15px">
+      LegalMate dikembangkan sebagai gagasan platform edukasi hukum digital
+      yang bertujuan menjembatani kebutuhan masyarakat terhadap informasi
+      hukum dengan penyampaian yang lebih sederhana, terstruktur, dan mudah
+      diakses.
+    </p>
+
+    <div class="about-panel" style="margin-top:35px">
+      <h2>Our Purpose</h2>
+      <p>
+        Banyak orang baru mencari informasi hukum ketika sudah menghadapi
+        persoalan. Padahal, pemahaman hukum sejak awal dapat membantu
+        seseorang mengenali hak dan kewajibannya, mempertimbangkan risiko,
+        serta mengambil keputusan secara lebih hati-hati.
+      </p>
+      <br>
+      <p>
+        LegalMate berfokus pada edukasi hukum, khususnya persoalan yang
+        berkaitan dengan aktivitas kreatif, hubungan kontraktual, transaksi,
+        perlindungan konsumen, dan aktivitas digital.
+      </p>
+    </div>
+
+    <div class="about-values">
+      <div class="value-card">
+        <h3>Accessibility</h3>
+        <p>Informasi hukum disajikan dengan bahasa yang lebih mudah dipahami.</p>
+      </div>
+      <div class="value-card">
+        <h3>Awareness</h3>
+        <p>Mendorong masyarakat mengenali hak, kewajiban, dan risiko hukum.</p>
+      </div>
+      <div class="value-card">
+        <h3>Empowerment</h3>
+        <p>Membantu pengguna memahami pilihan awal sebelum mengambil tindakan.</p>
+      </div>
+    </div>
+
+    <div class="notice">
+      LegalMate merupakan prototipe edukasi. Informasi di dalamnya perlu
+      diperiksa kembali terhadap peraturan perundang-undangan dan perkembangan
+      hukum terbaru sebelum digunakan untuk mengambil keputusan nyata.
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+  <div class="container">
+    <div class="eyebrow">Get In Touch</div>
+    <h2>Contact LegalMate</h2>
+    <p style="max-width:650px;margin-top:12px">
+      Punya saran, masukan, atau topik hukum yang ingin dibahas?
+      Sampaikan melalui formulir berikut.
+    </p>
+
+    <div class="contact-grid" style="margin-top:30px">
+      <div>
+        <h3>We Value Your Feedback</h3>
+        <p style="margin-top:12px">
+          Masukan dari pengguna dapat membantu pengembangan LegalMate
+          agar informasi dan fitur yang tersedia semakin relevan,
+          informatif, dan mudah digunakan.
+        </p>
+        <div class="notice">
+          Formulir ini merupakan contoh antarmuka. Pesan belum dikirim
+          ke server atau alamat email tertentu.
+        </div>
+      </div>
+
+      <form class="contact-form" onsubmit="sendMessage(event)">
+        <label for="contactName">Nama</label>
+        <input id="contactName" required placeholder="Masukkan nama">
+
+        <label for="contactEmail">Email</label>
+        <input id="contactEmail" type="email" required placeholder="nama@email.com">
+
+        <label for="contactMessage">Pesan</label>
+        <textarea id="contactMessage" required placeholder="Tuliskan pesan atau saranmu..."></textarea>
+
+        <button class="btn btn-navy" type="submit" style="margin-top:18px">Kirim Pesan</button>
+        <p id="contactStatus" style="font-size:12px;margin-top:12px"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="color:white">Legal<span>Mate.</span></div>
+      <p>Your Legal Knowledge Companion. A digital educational platform to help people understand legal issues and become more aware of their rights.</p>
+    </div>
+    <div>
+      <strong>Explore</strong>
+      <p>Legal Library · Issue Checker · About · Contact</p>
+      <p style="margin-top:15px">© 2026 LegalMate. Educational Prototype.</p>
+    </div>
+  </div>
 </footer>
 
-<!-- ARTICLE MODAL -->
-
-<div class="modal" id="articleModal" onclick="if(event.target===this)closeModal()">
- <div class="modal-content">
-  <button class="modal-close" onclick="closeModal()">×</button>
-  <div class="eyebrow" id="modalTag"></div>
-  <h2 id="modalTitle"></h2>
-  <p id="modalBody"></p>
-  <p class="disclaimer">Informasi ini bersifat edukatif dan bukan nasihat hukum individual.</p>
- </div>
+<div class="disclaimer">
+  LegalMate menyediakan informasi edukatif umum, bukan pengganti konsultasi hukum profesional.
+  Selalu periksa peraturan terbaru dan mintalah bantuan profesional untuk persoalan hukum khusus.
 </div>
 
-<!-- CONTRACT PREVIEW MODAL -->
-
-<div class="modal" id="contractTemplateModal" onclick="if(event.target===this)closeContractTemplateModal()">
- <div class="modal-content">
-  <button class="modal-close" onclick="closeContractTemplateModal()">×</button>
-  <div class="eyebrow">Document Preview</div>
-  <h2 id="templatePreviewTitle"></h2>
-  <p id="templatePreviewDescription"></p>
-  <pre class="template-preview" id="templatePreviewContent"></pre>
-  <div class="template-actions">
-   <button class="btn btn-primary" onclick="downloadCurrentTemplate()">↓ Download Template</button>
-   <button class="btn btn-outline" onclick="closeContractTemplateModal()">Tutup</button>
+<!-- ARTICLE MODAL -->
+<div class="modal" id="articleModal" onclick="closeArticleOutside(event)">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeArticle()">×</button>
+    <div id="articleModalContent"></div>
   </div>
- </div>
 </div>
 
 <script>
-
-// ===================================
-// LEGAL LIBRARY
-// ===================================
-
-const articles=[
- {cat:"Kontrak",title:"Mengapa Perjanjian Freelance Penting?",desc:"Memahami manfaat kesepakatan tertulis sebelum memulai proyek.",body:"Perjanjian freelance membantu para pihak memahami hak dan kewajiban masing-masing. Dokumen ini dapat menjelaskan identitas para pihak, ruang lingkup pekerjaan, tenggat waktu, biaya, mekanisme pembayaran, revisi, pembatalan, serta penyelesaian perselisihan."},
- {cat:"Hak Cipta",title:"Mengenal Hak Cipta atas Karya Kreatif",desc:"Memahami perlindungan terhadap karya yang dihasilkan.",body:"Hak cipta berkaitan dengan perlindungan karya di bidang ilmu pengetahuan, seni, dan sastra. Pekerja kreatif perlu memahami siapa pencipta, bagaimana penggunaan karya disepakati, dan apakah hak penggunaan atau pengalihan hak telah diatur secara jelas."},
- {cat:"Pembayaran",title:"Mengatur Pembayaran dalam Kerja Freelance",desc:"Pentingnya termin, tenggat, dan bukti pembayaran.",body:"Kesepakatan pembayaran sebaiknya menjelaskan jumlah biaya, jadwal pembayaran, uang muka jika ada, tahapan pelunasan, metode pembayaran, dan konsekuensi keterlambatan. Simpan bukti komunikasi dan transaksi."},
- {cat:"Kontrak",title:"Ruang Lingkup dan Batas Revisi",desc:"Menghindari pekerjaan tambahan yang tidak disepakati.",body:"Ruang lingkup pekerjaan perlu menjelaskan hasil yang harus diserahkan, jumlah keluaran, format, tenggat waktu, dan jumlah revisi. Permintaan tambahan di luar kesepakatan sebaiknya dibicarakan dan disetujui terlebih dahulu."},
- {cat:"Sengketa",title:"Apa yang Dilakukan Saat Terjadi Perselisihan?",desc:"Langkah awal untuk memahami dan mendokumentasikan masalah.",body:"Ketika terjadi perselisihan, kumpulkan dokumen kesepakatan, bukti komunikasi, catatan pekerjaan, dan bukti transaksi. Upayakan komunikasi yang jelas dan penyelesaian secara musyawarah apabila memungkinkan."},
- {cat:"Hak Cipta",title:"Penggunaan Portofolio dan Karya Klien",desc:"Memahami izin menampilkan karya dalam portofolio.",body:"Pekerja kreatif sebaiknya memastikan apakah hasil pekerjaan boleh ditampilkan sebagai portofolio. Perhatikan kesepakatan dengan klien, informasi rahasia, dan hak pihak lain."},
- {cat:"Kontrak",title:"Pembatalan Proyek dan Pengakhiran Kerja Sama",desc:"Hal yang perlu dibicarakan sebelum proyek dihentikan.",body:"Perjanjian sebaiknya mengatur cara mengakhiri kerja sama, pemberitahuan, pembayaran atas pekerjaan yang telah dilakukan, pengembalian materi, serta penyelesaian kewajiban yang masih tertunda."},
- {cat:"Pembayaran",title:"Mengapa Bukti Transaksi Perlu Disimpan?",desc:"Membangun dokumentasi kerja yang lebih tertib.",body:"Simpan invoice, kuitansi, bukti transfer, dan konfirmasi pembayaran. Dokumentasi membantu para pihak memeriksa jumlah yang telah dibayar, sisa kewajiban, serta tanggal transaksi."}
-];
-
-let currentFilter="Semua";
-
-function renderArticles(){
- const q=(document.getElementById("articleSearch")?.value||"").toLowerCase();
- const data=articles.filter(a=>(currentFilter==="Semua"||a.cat===currentFilter)&&(a.title+" "+a.desc+" "+a.cat).toLowerCase().includes(q));
- document.getElementById("articleGrid").innerHTML=data.length?data.map(a=>`<article class="article" onclick="openArticle(${articles.indexOf(a)})"><div class="article-tag">${a.cat}</div><h3>${a.title}</h3><p>${a.desc}</p><span class="read">Baca selengkapnya →</span></article>`).join(""):"<p>Artikel tidak ditemukan.</p>";
-}
-
-function setFilter(f,el){
- currentFilter=f;
- document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
- el.classList.add("active");
- renderArticles();
-}
-
-function openArticle(i){
- const a=articles[i];
- document.getElementById("modalTag").textContent=a.cat;
- document.getElementById("modalTitle").textContent=a.title;
- document.getElementById("modalBody").textContent=a.body;
- document.getElementById("articleModal").classList.add("show");
-}
-
-function closeModal(){
- document.getElementById("articleModal").classList.remove("show");
-}
-
-// ===================================
 // NAVIGATION
-// ===================================
+function showPage(pageId) {
+  const target = document.getElementById(pageId);
+  if (!target) return;
 
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.getElementById("navlinks").classList.remove("open");
- window.scrollTo({top:0,behavior:"smooth"});
- if(id==="library")renderArticles();
- if(id==="checker")renderQuestion();
- if(id==="contract")renderContractTemplates();
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  target.classList.add('active');
+
+  document.querySelectorAll('.nav-links button[data-page]').forEach(button => {
+    button.classList.toggle('active', button.dataset.page === pageId);
+  });
+
+  document.getElementById('navlinks').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (pageId === 'library') renderArticles();
 }
 
-function toggleMenu(){
- document.getElementById("navlinks").classList.toggle("open");
+function toggleMenu() {
+  document.getElementById('navlinks').classList.toggle('open');
 }
 
-// ===================================
-// ISSUE CHECKER
-// ===================================
-
-const questions=[
- {q:"Apakah kamu memiliki kesepakatan tertulis dengan klien?",opts:["Ya, ada perjanjian tertulis","Hanya melalui pesan atau email","Belum ada kesepakatan yang jelas"]},
- {q:"Apakah ruang lingkup pekerjaan dan revisi sudah ditentukan?",opts:["Sudah dijelaskan dengan rinci","Baru sebagian yang dibicarakan","Belum ditentukan"]},
- {q:"Bagaimana ketentuan pembayaran proyek?",opts:["Jumlah dan jadwal sudah disepakati","Baru dibicarakan secara umum","Belum ada kepastian pembayaran"]},
- {q:"Apakah penggunaan atau publikasi hasil karya telah dibicarakan?",opts:["Sudah disepakati","Baru dibicarakan sebagian","Belum dibicarakan"]}
+// 50 LEGAL LIBRARY ARTICLES
+const articles = [
+{
+title:"Pengertian dan Unsur Perjanjian",
+category:"Kontrak dan Perjanjian",
+summary:"Memahami bagaimana kesepakatan dapat melahirkan hubungan hukum antara dua pihak atau lebih.",
+body:"Perjanjian merupakan hubungan hukum yang lahir dari kesepakatan para pihak untuk melakukan atau tidak melakukan sesuatu. Dalam hukum perdata Indonesia, syarat sah perjanjian diatur dalam Pasal 1320 KUHPerdata, yaitu kesepakatan, kecakapan, objek tertentu, dan sebab yang tidak terlarang.",
+steps:["Pastikan seluruh pihak memahami isi kesepakatan.","Identifikasi siapa saja pihak yang terlibat dan kewajibannya.","Tentukan objek perjanjian secara jelas.","Periksa apakah isi kesepakatan bertentangan dengan hukum."],
+basis:"Pasal 1313 dan Pasal 1320 KUHPerdata."
+},
+{
+title:"Syarat Sah Perjanjian",
+category:"Kontrak dan Perjanjian",
+summary:"Empat syarat penting yang perlu diperhatikan sebelum membuat kesepakatan.",
+body:"Pasal 1320 KUHPerdata menentukan empat syarat sah perjanjian. Dua syarat pertama berkaitan dengan subjek, yaitu kesepakatan dan kecakapan. Dua syarat berikutnya berkaitan dengan objek, yaitu hal tertentu dan sebab yang tidak terlarang. Perbedaan ini penting karena akibat hukum pelanggaran setiap syarat tidak selalu sama.",
+steps:["Pastikan kesepakatan diberikan tanpa kekhilafan, paksaan, atau penipuan.","Periksa kecakapan hukum para pihak.","Jelaskan objek dan prestasi yang diperjanjikan.","Pastikan tujuan perjanjian tidak melanggar hukum."],
+basis:"Pasal 1320 KUHPerdata."
+},
+{
+title:"Asas Kebebasan Berkontrak",
+category:"Kontrak dan Perjanjian",
+summary:"Ruang bagi para pihak untuk menentukan isi perjanjian dengan tetap memperhatikan batas hukum.",
+body:"Asas kebebasan berkontrak memberikan keleluasaan kepada para pihak untuk membuat perjanjian, menentukan pihak, objek, dan isi kesepakatan. Kebebasan ini bukan tanpa batas. Perjanjian tetap harus memenuhi syarat sah, dilaksanakan dengan itikad baik, dan tidak bertentangan dengan undang-undang, kesusilaan, maupun ketertiban umum.",
+steps:["Rumuskan hak dan kewajiban secara seimbang.","Hindari klausul yang bertentangan dengan hukum.","Baca seluruh ketentuan sebelum menyetujui.","Simpan salinan perjanjian yang telah disepakati."],
+basis:"Pasal 1338 KUHPerdata."
+},
+{
+title:"Asas Itikad Baik dalam Perjanjian",
+category:"Kontrak dan Perjanjian",
+summary:"Kewajiban bertindak jujur dan patut dalam pembentukan serta pelaksanaan perjanjian.",
+body:"Itikad baik menghendaki agar para pihak menjalankan hubungan kontraktual secara jujur, wajar, dan tidak menyalahgunakan keadaan. Penilaian itikad baik dapat berkaitan dengan proses negosiasi, penyampaian informasi, pelaksanaan prestasi, dan penyelesaian perselisihan.",
+steps:["Berikan informasi yang relevan secara jujur.","Jangan menyembunyikan keadaan penting yang memengaruhi kesepakatan.","Laksanakan kewajiban sesuai kesepakatan.","Komunikasikan hambatan pelaksanaan secara terbuka."],
+basis:"Pasal 1338 ayat (3) KUHPerdata."
+},
+{
+title:"Wanprestasi dan Akibat Hukumnya",
+category:"Kontrak dan Perjanjian",
+summary:"Memahami keadaan ketika pihak tidak memenuhi kewajiban sebagaimana diperjanjikan.",
+body:"Wanprestasi merupakan keadaan ketika debitur tidak memenuhi prestasi sebagaimana seharusnya, terlambat memenuhi prestasi, atau melakukan sesuatu yang dilarang dalam perjanjian. Penilaiannya harus melihat isi perjanjian, jatuh tempo, bentuk kewajiban, dan keadaan yang menyebabkan tidak terpenuhinya prestasi.",
+steps:["Periksa isi kontrak dan kewajiban masing-masing pihak.","Identifikasi kewajiban yang tidak dipenuhi atau terlambat.","Kumpulkan bukti kesepakatan, pembayaran, dan komunikasi.","Sampaikan teguran atau somasi secara patut jika diperlukan.","Pertimbangkan negosiasi, mediasi, atau gugatan sesuai keadaan."],
+basis:"Pasal 1238, 1243, dan ketentuan terkait dalam KUHPerdata."
+},
+{
+title:"Somasi dalam Hubungan Perdata",
+category:"Kontrak dan Perjanjian",
+summary:"Teguran kepada pihak yang diduga tidak memenuhi kewajiban dalam suatu perikatan.",
+body:"Somasi merupakan teguran atau peringatan agar pihak yang berkewajiban memenuhi prestasinya. Somasi dapat menjadi penting untuk menunjukkan bahwa pihak terkait telah diminta melaksanakan kewajibannya. Namun, kapan somasi diperlukan perlu dilihat dari ketentuan perjanjian dan aturan yang berlaku.",
+steps:["Jelaskan identitas para pihak dan hubungan perjanjiannya.","Uraikan kewajiban yang belum dipenuhi.","Cantumkan bukti atau kronologi secara jelas.","Berikan permintaan pemenuhan kewajiban dan tenggat yang wajar.","Simpan bukti pengiriman dan penerimaan teguran."],
+basis:"Pasal 1238 KUHPerdata."
+},
+{
+title:"Perjanjian Kerja Sama Bisnis",
+category:"Kontrak dan Perjanjian",
+summary:"Hal-hal penting yang perlu dirumuskan ketika dua pihak bekerja sama menjalankan usaha.",
+body:"Perjanjian kerja sama bisnis membantu mengatur kontribusi, pembagian keuntungan, pembagian risiko, tanggung jawab, dan cara mengakhiri kerja sama. Tanpa pengaturan yang jelas, perbedaan pemahaman dapat menimbulkan perselisihan ketika usaha berjalan atau mengalami kerugian.",
+steps:["Tuliskan identitas dan kapasitas para pihak.","Jelaskan bentuk kontribusi masing-masing pihak.","Atur pembagian hasil, biaya, dan risiko.","Tentukan mekanisme pengambilan keputusan.","Atur penyelesaian sengketa dan pengakhiran kerja sama."],
+basis:"KUHPerdata dan peraturan sektoral sesuai bentuk kegiatan usaha."
+},
+{
+title:"Perjanjian Jasa Freelance",
+category:"Kontrak dan Perjanjian",
+summary:"Perlindungan dasar bagi pekerja lepas dan klien dalam hubungan pemberian jasa.",
+body:"Perjanjian jasa freelance sebaiknya menjelaskan ruang lingkup pekerjaan, hasil yang harus diserahkan, jadwal, biaya, revisi, pembayaran, serta hak atas hasil karya. Kesepakatan tertulis membantu menghindari perbedaan penafsiran antara freelancer dan klien.",
+steps:["Tentukan deskripsi pekerjaan dan hasil akhir.","Buat jadwal pengerjaan dan tahapan persetujuan.","Jelaskan biaya, uang muka, dan waktu pembayaran.","Atur jumlah revisi dan biaya tambahan.","Jelaskan kepemilikan atau lisensi hasil karya."],
+basis:"KUHPerdata, termasuk ketentuan perikatan dan perjanjian jasa."
+},
+{
+title:"Klausul Pembatalan Perjanjian",
+category:"Kontrak dan Perjanjian",
+summary:"Mengatur keadaan dan prosedur ketika salah satu pihak ingin mengakhiri kesepakatan.",
+body:"Klausul pembatalan atau pengakhiran perjanjian perlu membedakan antara pengakhiran berdasarkan kesepakatan, pelanggaran kewajiban, keadaan tertentu, atau alasan lain yang diperbolehkan. Klausul yang jelas membantu menentukan akibat terhadap pembayaran, pekerjaan yang sudah dilakukan, dan kewajiban yang masih tersisa.",
+steps:["Tentukan alasan pengakhiran yang diperbolehkan.","Atur prosedur pemberitahuan tertulis.","Jelaskan perhitungan pembayaran atau pengembalian dana.","Atur penyelesaian pekerjaan yang sudah berjalan.","Tentukan akibat pengakhiran terhadap hak dan kewajiban."],
+basis:"KUHPerdata dan ketentuan khusus dalam perjanjian."
+},
+{
+title:"Klausul Ganti Rugi dalam Kontrak",
+category:"Kontrak dan Perjanjian",
+summary:"Pengaturan tanggung jawab ketika pelaksanaan perjanjian menimbulkan kerugian.",
+body:"Klausul ganti rugi dapat mengatur tanggung jawab atas kerugian akibat pelanggaran kewajiban. Rumusannya perlu jelas mengenai jenis pelanggaran, hubungan sebab akibat, cara menghitung kerugian, dan batas tanggung jawab yang diperbolehkan hukum.",
+steps:["Identifikasi kewajiban yang menjadi dasar tanggung jawab.","Tentukan jenis kerugian yang dapat dimintakan.","Simpan bukti kerugian dan hubungan dengan pelanggaran.","Periksa apakah klausul sejalan dengan ketentuan hukum.","Utamakan penyelesaian yang proporsional."],
+basis:"Pasal 1243 dan ketentuan ganti rugi dalam KUHPerdata."
+},
+{
+title:"Perjanjian Lisan dan Kekuatan Pembuktiannya",
+category:"Kontrak dan Perjanjian",
+summary:"Apakah kesepakatan tanpa dokumen tertulis dapat menimbulkan akibat hukum?",
+body:"Kesepakatan tidak selalu harus dituangkan dalam dokumen tertulis, sepanjang tidak ada aturan khusus yang mensyaratkan bentuk tertentu. Namun, pembuktian perjanjian lisan dapat lebih sulit ketika terjadi perselisihan. Bukti komunikasi, saksi, pembayaran, dan pelaksanaan kesepakatan dapat menjadi relevan.",
+steps:["Simpan percakapan dan pesan yang menunjukkan kesepakatan.","Catat waktu, tempat, dan pihak yang terlibat.","Simpan bukti pembayaran atau penyerahan pekerjaan.","Buat konfirmasi tertulis atas kesepakatan yang masih berjalan."],
+basis:"KUHPerdata dan hukum pembuktian perdata."
+},
+{
+title:"Perjanjian Kerahasiaan atau NDA",
+category:"Kontrak dan Perjanjian",
+summary:"Pengaturan penggunaan dan pengungkapan informasi rahasia dalam hubungan kerja sama.",
+body:"Non-Disclosure Agreement atau NDA digunakan untuk mengatur informasi yang harus dijaga kerahasiaannya. Dokumen ini dapat memuat definisi informasi rahasia, pihak yang boleh mengakses, tujuan penggunaan, pengecualian, jangka waktu, dan akibat pelanggaran.",
+steps:["Definisikan informasi yang dianggap rahasia.","Batasi penggunaan informasi sesuai tujuan kerja sama.","Atur siapa yang dapat menerima informasi.","Tentukan masa berlaku kewajiban kerahasiaan.","Periksa pengecualian dan konsekuensi pelanggaran."],
+basis:"KUHPerdata dan peraturan terkait rahasia dagang apabila relevan."
+},
+{
+title:"Perbedaan Perjanjian dan Perikatan",
+category:"Kontrak dan Perjanjian",
+summary:"Memahami hubungan antara sumber kewajiban hukum dan kesepakatan para pihak.",
+body:"Perikatan merupakan hubungan hukum yang menimbulkan hak bagi satu pihak dan kewajiban bagi pihak lain. Perjanjian merupakan salah satu sumber lahirnya perikatan. Perikatan juga dapat lahir karena undang-undang.",
+steps:["Kenali apakah hubungan hukum muncul dari kesepakatan atau undang-undang.","Identifikasi pihak yang memiliki hak dan kewajiban.","Tentukan prestasi yang harus dipenuhi.","Periksa ketentuan khusus yang mengatur hubungan tersebut."],
+basis:"Pasal 1233 KUHPerdata."
+},
+{
+title:"Penggunaan Karya Tanpa Izin",
+category:"Hak Kekayaan Intelektual",
+summary:"Memahami risiko hukum ketika karya seseorang digunakan tanpa persetujuan yang diperlukan.",
+body:"Penggunaan karya orang lain tanpa izin dapat menimbulkan persoalan hak cipta, bergantung pada jenis karya, bentuk penggunaan, status perlindungan, dan pengecualian yang berlaku. Tidak setiap penggunaan otomatis merupakan pelanggaran; konteks dan ketentuan hukum perlu diperiksa.",
+steps:["Identifikasi pencipta dan pemegang hak cipta.","Simpan bukti bahwa karya digunakan oleh pihak lain.","Catat bentuk penggunaan, media, dan tujuan pemanfaatan.","Periksa apakah terdapat lisensi atau pengecualian yang berlaku.","Hubungi pihak terkait untuk meminta penghentian, izin, atau penyelesaian yang sesuai."],
+basis:"UU No. 28 Tahun 2014 tentang Hak Cipta."
+},
+{
+title:"Hak Moral dan Hak Ekonomi Pencipta",
+category:"Hak Kekayaan Intelektual",
+summary:"Dua kelompok hak penting yang melekat pada perlindungan karya cipta.",
+body:"Hak moral berkaitan dengan hubungan pribadi pencipta dengan ciptaannya, sedangkan hak ekonomi berkaitan dengan manfaat ekonomi dari pemanfaatan ciptaan. Keduanya memiliki ruang lingkup dan pengaturan yang berbeda. Pengguna karya perlu memperhatikan atribusi dan izin pemanfaatan.",
+steps:["Cantumkan identitas pencipta sesuai ketentuan dan kesepakatan.","Periksa izin penggunaan atau lisensi.","Jangan mengubah atau menggunakan karya secara melanggar hak pencipta.","Simpan bukti pemberian izin dan pembayaran royalti bila ada."],
+basis:"UU No. 28 Tahun 2014 tentang Hak Cipta."
+},
+{
+title:"Hak Cipta atas Desain Grafis",
+category:"Hak Kekayaan Intelektual",
+summary:"Perlindungan karya visual seperti ilustrasi, poster, logo tertentu, dan desain grafis.",
+body:"Karya seni rupa, ilustrasi, dan karya visual dapat memperoleh perlindungan hak cipta apabila memenuhi ketentuan hukum. Perlu dibedakan antara perlindungan atas ekspresi karya dan perlindungan terhadap merek atau desain industri yang memiliki rezim tersendiri.",
+steps:["Simpan file asli dan riwayat pengerjaan.","Catat tanggal pembuatan serta identitas pencipta.","Gunakan perjanjian tertulis saat menerima pesanan desain.","Jelaskan apakah klien memperoleh lisensi atau pengalihan hak.","Periksa apakah elemen yang digunakan berasal dari pihak ketiga."],
+basis:"UU No. 28 Tahun 2014 tentang Hak Cipta dan peraturan KI terkait."
+},
+{
+title:"Hak Cipta atas Musik dan Video",
+category:"Hak Kekayaan Intelektual",
+summary:"Memahami izin penggunaan lagu, rekaman, dan materi audiovisual.",
+body:"Musik dan video dapat melibatkan beberapa jenis hak, termasuk hak cipta atas komposisi dan hak terkait atas rekaman atau pertunjukan. Penggunaan musik dalam konten komersial perlu memperhatikan lisensi dan ketentuan platform yang digunakan.",
+steps:["Identifikasi komposisi dan rekaman yang digunakan.","Periksa ketentuan lisensi musik.","Jangan menganggap pencantuman nama pencipta otomatis menggantikan izin.","Simpan bukti lisensi atau persetujuan.","Jika menerima klaim, periksa dasar klaim dan mekanisme keberatan."],
+basis:"UU No. 28 Tahun 2014 tentang Hak Cipta."
+},
+{
+title:"Lisensi dalam Hak Cipta",
+category:"Hak Kekayaan Intelektual",
+summary:"Izin pemanfaatan karya dengan ruang lingkup dan syarat tertentu.",
+body:"Lisensi memberikan izin kepada pihak lain untuk menggunakan ciptaan berdasarkan persyaratan yang ditentukan. Lisensi dapat membatasi media, wilayah, jangka waktu, jenis penggunaan, dan imbalan. Pengguna harus memahami batas izin sebelum memanfaatkan karya.",
+steps:["Baca ruang lingkup penggunaan yang diizinkan.","Periksa durasi dan wilayah lisensi.","Pastikan penggunaan sesuai tujuan yang disepakati.","Periksa kewajiban atribusi atau pembayaran.","Simpan dokumen lisensi sebagai bukti."],
+basis:"UU No. 28 Tahun 2014 tentang Hak Cipta."
+},
+{
+title:"Plagiarisme dan Pelanggaran Hak Cipta",
+category:"Hak Kekayaan Intelektual",
+summary:"Membedakan persoalan etika akademik dari pelanggaran hak cipta.",
+body:"Plagiarisme umumnya berkaitan dengan pengakuan atas karya atau gagasan pihak lain sebagai milik sendiri. Pelanggaran hak cipta berkaitan dengan penggunaan hak eksklusif atas ciptaan tanpa dasar yang sah. Keduanya dapat beririsan, tetapi tidak selalu identik.",
+steps:["Identifikasi bagian karya yang dipermasalahkan.","Periksa sumber dan izin penggunaan.","Cantumkan atribusi secara tepat.","Bedakan pelanggaran etika dan pelanggaran hukum.","Gunakan mekanisme klarifikasi atau keberatan yang tersedia."],
+basis:"UU No. 28 Tahun 2014 tentang Hak Cipta serta aturan etika akademik yang relevan."
+},
+{
+title:"Merek dan Perlindungan Nama Usaha",
+category:"Hak Kekayaan Intelektual",
+summary:"Mengapa nama, logo, atau tanda usaha perlu diperiksa sebelum digunakan.",
+body:"Merek berfungsi membedakan barang atau jasa yang diproduksi atau diperdagangkan. Sebelum memakai nama usaha, pelaku usaha sebaiknya memeriksa kemungkinan persamaan dengan merek yang telah terdaftar. Perlindungan merek memiliki sistem pendaftaran dan ketentuan tersendiri.",
+steps:["Tentukan nama atau logo yang akan digunakan.","Lakukan penelusuran merek yang relevan.","Periksa kelas barang atau jasa.","Hindari penggunaan tanda yang berpotensi membingungkan konsumen.","Pertimbangkan pendaftaran merek sesuai kebutuhan."],
+basis:"UU No. 20 Tahun 2016 tentang Merek dan Indikasi Geografis beserta perubahannya."
+},
+{
+title:"Rahasia Dagang dalam Usaha Kreatif",
+category:"Hak Kekayaan Intelektual",
+summary:"Perlindungan informasi bisnis yang bernilai ekonomi dan dijaga kerahasiaannya.",
+body:"Rahasia dagang mencakup informasi di bidang teknologi atau bisnis yang tidak diketahui umum, memiliki nilai ekonomi, dan dijaga kerahasiaannya melalui langkah yang layak. Tidak semua informasi internal otomatis menjadi rahasia dagang.",
+steps:["Identifikasi informasi yang benar-benar bersifat rahasia.","Batasi akses hanya kepada pihak yang membutuhkan.","Gunakan pengaturan kerahasiaan dalam hubungan kerja.","Terapkan pengamanan dokumen dan data.","Catat pihak yang memperoleh akses."],
+basis:"UU No. 30 Tahun 2000 tentang Rahasia Dagang."
+},
+{
+title:"Desain Industri dan Produk Kreatif",
+category:"Hak Kekayaan Intelektual",
+summary:"Perlindungan atas tampilan estetis suatu produk sesuai persyaratan hukum.",
+body:"Desain industri berkaitan dengan kreasi bentuk, konfigurasi, komposisi garis atau warna yang memberikan kesan estetis pada produk. Perlindungannya berbeda dari hak cipta dan merek. Persyaratan kebaruan dan pendaftaran perlu diperhatikan.",
+steps:["Dokumentasikan desain dan proses pembuatannya.","Periksa apakah desain memenuhi persyaratan perlindungan.","Lakukan penelusuran desain yang sudah ada.","Pertimbangkan pendaftaran sebelum pengungkapan publik.","Simpan dokumen permohonan dan bukti kepemilikan."],
+basis:"UU No. 31 Tahun 2000 tentang Desain Industri."
+},
+{
+title:"Royalti dan Pemanfaatan Karya",
+category:"Hak Kekayaan Intelektual",
+summary:"Memahami imbalan ekonomi dari pemanfaatan ciptaan atau produk kreatif.",
+body:"Royalti merupakan imbalan atas pemanfaatan hak tertentu sesuai peraturan atau perjanjian. Besaran, cara pembayaran, dan dasar perhitungan perlu dilihat dari jenis hak dan kesepakatan yang berlaku.",
+steps:["Periksa siapa pemegang hak yang berwenang.","Pastikan dasar pemberian lisensi atau izin.","Rumuskan cara menghitung royalti.","Atur waktu dan bukti pembayaran.","Simpan laporan pemanfaatan karya."],
+basis:"UU No. 28 Tahun 2014 tentang Hak Cipta dan ketentuan terkait."
+},
+{
+title:"Pengalihan Hak Cipta",
+category:"Hak Kekayaan Intelektual",
+summary:"Hal yang perlu diperiksa ketika hak atas karya dialihkan kepada pihak lain.",
+body:"Hak ekonomi atas ciptaan dapat dialihkan sesuai ketentuan hukum, sedangkan hak moral memiliki karakter yang berbeda. Pengalihan perlu dirumuskan secara jelas, termasuk hak apa yang dialihkan, jangka waktu, dan bentuk pemanfaatan.",
+steps:["Identifikasi hak yang akan dialihkan.","Pastikan pihak yang mengalihkan berwenang.","Tuangkan pengalihan dalam dokumen yang jelas.","Bedakan pengalihan hak dengan pemberian lisensi.","Simpan dokumen dan bukti pembayaran."],
+basis:"UU No. 28 Tahun 2014 tentang Hak Cipta."
+},
+{
+title:"Konten Digital dan Hak Cipta",
+category:"Hak Kekayaan Intelektual",
+summary:"Risiko penggunaan gambar, video, tulisan, dan musik di media sosial.",
+body:"Konten yang tersedia secara daring tidak otomatis bebas digunakan. Pemanfaatan perlu memperhatikan hak cipta, lisensi, pengecualian, dan ketentuan platform. Mengunduh konten dari internet bukan berarti memperoleh hak untuk menggunakannya secara komersial.",
+steps:["Periksa sumber asli konten.","Baca lisensi dan syarat penggunaannya.","Minta izin apabila diperlukan.","Gunakan materi berlisensi yang sesuai.","Simpan bukti izin atau sumber lisensi."],
+basis:"UU No. 28 Tahun 2014 tentang Hak Cipta."
+},
+{
+title:"Bentuk Badan Usaha dan Tanggung Jawab",
+category:"Bisnis dan Transaksi",
+summary:"Mengenali perbedaan bentuk usaha dan konsekuensi tanggung jawabnya.",
+body:"Bentuk badan usaha memengaruhi struktur kepemilikan, pengelolaan, tanggung jawab, dan administrasi. Pemilihan bentuk usaha perlu mempertimbangkan skala kegiatan, jumlah pendiri, kebutuhan modal, serta risiko bisnis.",
+steps:["Tentukan kegiatan usaha yang akan dijalankan.","Pelajari pilihan bentuk usaha yang tersedia.","Pertimbangkan pembagian kepemilikan dan tanggung jawab.","Periksa kewajiban perizinan dan administrasi.","Gunakan bantuan profesional bila struktur usaha kompleks."],
+basis:"Peraturan perundang-undangan mengenai badan usaha dan perizinan berusaha."
+},
+{
+title:"Perizinan Berusaha",
+category:"Bisnis dan Transaksi",
+summary:"Pentingnya memenuhi ketentuan perizinan sesuai jenis kegiatan usaha.",
+body:"Kewajiban perizinan berusaha bergantung pada jenis kegiatan, skala, tingkat risiko, dan ketentuan yang berlaku. Pelaku usaha perlu memahami sistem perizinan yang relevan dan memastikan informasi usaha sesuai dengan kegiatan sebenarnya.",
+steps:["Identifikasi bidang dan kegiatan usaha.","Periksa klasifikasi kegiatan usaha yang sesuai.","Pelajari tingkat risiko dan persyaratan perizinan.","Penuhi persyaratan melalui sistem resmi.","Perbarui informasi jika kegiatan usaha berubah."],
+basis:"Peraturan perizinan berusaha berbasis risiko yang berlaku."
+},
+{
+title:"Pembagian Keuntungan dalam Kerja Sama",
+category:"Bisnis dan Transaksi",
+summary:"Mengatur pembagian hasil agar tidak menimbulkan perselisihan.",
+body:"Pembagian keuntungan sebaiknya didasarkan pada rumusan yang dapat dipahami seluruh pihak. Perjanjian perlu membedakan omzet, pendapatan bersih, biaya operasional, modal, dan keuntungan yang dapat dibagikan.",
+steps:["Tentukan dasar perhitungan keuntungan.","Jelaskan biaya yang dikurangkan.","Atur persentase atau formula pembagian.","Tentukan jadwal laporan keuangan.","Buat mekanisme pemeriksaan dan penyelesaian selisih."],
+basis:"KUHPerdata dan ketentuan kerja sama sesuai bentuk usaha."
+},
+{
+title:"Bukti Transaksi dalam Kegiatan Bisnis",
+category:"Bisnis dan Transaksi",
+summary:"Mengapa invoice, kuitansi, dan bukti pembayaran penting dalam hubungan usaha.",
+body:"Dokumen transaksi membantu menunjukkan adanya pemesanan, pembayaran, penyerahan barang, atau pelaksanaan jasa. Dokumen tersebut juga dapat membantu proses rekonsiliasi dan pembuktian apabila terjadi sengketa.",
+steps:["Buat invoice dengan rincian transaksi.","Simpan bukti transfer atau pembayaran.","Catat tanggal pemesanan dan penyerahan.","Simpan percakapan yang mengonfirmasi transaksi.","Pastikan dokumen mudah ditemukan kembali."],
+basis:"Ketentuan KUHPerdata mengenai pembuktian dan perikatan."
+},
+{
+title:"Utang Piutang dan Kewajiban Pembayaran",
+category:"Bisnis dan Transaksi",
+summary:"Memahami hak dan kewajiban para pihak dalam hubungan pinjam-meminjam.",
+body:"Hubungan utang piutang menimbulkan kewajiban pengembalian sesuai kesepakatan dan ketentuan hukum. Kejelasan jumlah, waktu pembayaran, bunga jika diperjanjikan secara sah, dan bukti transaksi sangat penting.",
+steps:["Pastikan jumlah pinjaman dapat dibuktikan.","Buat kesepakatan mengenai waktu pembayaran.","Catat pembayaran sebagian atau pelunasan.","Komunikasikan kesulitan pembayaran secara tertulis.","Pertimbangkan restrukturisasi atau penyelesaian yang disepakati."],
+basis:"Ketentuan pinjam-meminjam dalam KUHPerdata."
+},
+{
+title:"Jaminan dalam Hubungan Utang Piutang",
+category:"Bisnis dan Transaksi",
+summary:"Mengenali fungsi jaminan dan pentingnya memahami dokumen pengikatnya.",
+body:"Jaminan dapat memberikan perlindungan bagi kreditur sesuai jenis dan aturan yang berlaku. Pengikatan jaminan memiliki persyaratan khusus. Para pihak perlu memahami objek, kewenangan pemberi jaminan, serta prosedur yang diwajibkan.",
+steps:["Identifikasi jenis jaminan yang digunakan.","Pastikan pemberi jaminan berwenang.","Periksa dokumen kepemilikan objek.","Pahami prosedur pengikatan dan pendaftarannya.","Jangan menandatangani dokumen yang belum dipahami."],
+basis:"KUHPerdata dan peraturan jaminan yang sesuai dengan objeknya."
+},
+{
+title:"Penyelesaian Sengketa Bisnis",
+category:"Bisnis dan Transaksi",
+summary:"Pilihan penyelesaian perselisihan melalui negosiasi, mediasi, arbitrase, atau pengadilan.",
+body:"Sengketa bisnis dapat diselesaikan melalui jalur nonlitigasi maupun litigasi. Pilihan penyelesaian bergantung pada isi perjanjian, sifat sengketa, kesediaan para pihak, dan ketentuan hukum yang berlaku.",
+steps:["Identifikasi inti sengketa dan tuntutan masing-masing pihak.","Kumpulkan kontrak serta bukti transaksi.","Pertimbangkan komunikasi dan negosiasi.","Gunakan mediasi jika para pihak bersedia.","Periksa klausul arbitrase atau pilihan forum.","Konsultasikan langkah hukum apabila sengketa tidak selesai."],
+basis:"KUHPerdata, UU No. 30 Tahun 1999 tentang Arbitrase dan Alternatif Penyelesaian Sengketa, serta aturan terkait."
+},
+{
+title:"Keterlambatan Pembayaran dalam Bisnis",
+category:"Bisnis dan Transaksi",
+summary:"Langkah awal menghadapi klien atau mitra yang belum membayar kewajibannya.",
+body:"Keterlambatan pembayaran perlu dinilai berdasarkan jatuh tempo, isi kesepakatan, dan komunikasi para pihak. Penyedia jasa atau penjual sebaiknya memiliki dokumentasi yang menunjukkan pekerjaan atau barang telah diserahkan sesuai ketentuan.",
+steps:["Periksa tanggal jatuh tempo dan syarat pembayaran.","Kumpulkan invoice serta bukti pekerjaan atau penyerahan.","Kirim pengingat tertulis secara profesional.","Jika belum ada penyelesaian, pertimbangkan teguran formal.","Evaluasi pilihan negosiasi atau upaya hukum yang tersedia."],
+basis:"KUHPerdata, termasuk ketentuan wanprestasi."
+},
+{
+title:"Risiko Hukum dalam Bisnis Online",
+category:"Bisnis dan Transaksi",
+summary:"Persoalan hukum yang perlu diperhatikan saat menjalankan usaha melalui internet.",
+body:"Bisnis online dapat berkaitan dengan kontrak elektronik, informasi produk, perlindungan konsumen, data pribadi, pembayaran, dan hak kekayaan intelektual. Pelaku usaha perlu memberikan informasi yang benar serta memenuhi kewajiban sesuai jenis kegiatan.",
+steps:["Tampilkan identitas dan informasi usaha secara jelas.","Jelaskan produk, harga, dan ketentuan transaksi.","Gunakan sistem pembayaran yang dapat dipertanggungjawabkan.","Lindungi data pelanggan.","Sediakan mekanisme pengaduan dan penyelesaian masalah."],
+basis:"UU ITE beserta perubahannya, UU Perlindungan Konsumen, dan UU PDP."
+},
+{
+title:"Kerja Sama dengan Influencer",
+category:"Bisnis dan Transaksi",
+summary:"Aspek kontraktual dalam hubungan antara merek, agensi, dan pembuat konten.",
+body:"Kerja sama promosi perlu menjelaskan bentuk konten, jadwal publikasi, kompensasi, kewajiban pengungkapan iklan, hak penggunaan ulang konten, dan tanggung jawab masing-masing pihak.",
+steps:["Tentukan jenis dan jumlah konten.","Atur jadwal, platform, dan masa tayang.","Jelaskan biaya dan jadwal pembayaran.","Atur izin penggunaan ulang materi promosi.","Pastikan konten tidak menyesatkan dan mematuhi aturan iklan."],
+basis:"KUHPerdata, UU Perlindungan Konsumen, dan ketentuan terkait periklanan."
+},
+{
+title:"Perlindungan Konsumen dalam Transaksi",
+category:"Perlindungan Konsumen",
+summary:"Hak konsumen atas informasi yang benar, keamanan, dan perlakuan yang patut.",
+body:"Konsumen memiliki hak dan kewajiban yang diatur dalam undang-undang. Pelaku usaha juga memiliki kewajiban untuk memberikan informasi yang benar dan bertanggung jawab atas barang atau jasa sesuai ketentuan hukum.",
+steps:["Periksa informasi produk sebelum membeli.","Simpan bukti transaksi dan komunikasi.","Dokumentasikan barang atau jasa yang tidak sesuai.","Ajukan pengaduan kepada pelaku usaha.","Gunakan saluran penyelesaian sengketa konsumen yang tersedia."],
+basis:"UU No. 8 Tahun 1999 tentang Perlindungan Konsumen."
+},
+{
+title:"Barang Tidak Sesuai Pesanan",
+category:"Perlindungan Konsumen",
+summary:"Langkah yang dapat dilakukan ketika barang yang diterima berbeda dari informasi penjual.",
+body:"Ketidaksesuaian barang dapat menimbulkan persoalan pemenuhan kewajiban pelaku usaha. Penilaian perlu melihat deskripsi produk, bukti pemesanan, kondisi barang, serta ketentuan pengembalian atau penggantian yang berlaku.",
+steps:["Foto atau rekam kondisi barang saat diterima.","Simpan bukti pesanan dan pembayaran.","Bandingkan barang dengan deskripsi yang ditawarkan.","Hubungi penjual melalui saluran resmi.","Ajukan penggantian, perbaikan, atau pengembalian sesuai dasar yang berlaku."],
+basis:"UU No. 8 Tahun 1999 tentang Perlindungan Konsumen."
+},
+{
+title:"Informasi Produk yang Menyesatkan",
+category:"Perlindungan Konsumen",
+summary:"Memahami pentingnya iklan dan keterangan produk yang jujur.",
+body:"Informasi yang tidak benar atau menyesatkan dapat merugikan konsumen dalam mengambil keputusan. Pelaku usaha perlu memastikan klaim mengenai kualitas, manfaat, harga, dan karakteristik produk memiliki dasar yang dapat dipertanggungjawabkan.",
+steps:["Simpan tangkapan layar iklan atau deskripsi produk.","Catat klaim yang dianggap tidak sesuai.","Bandingkan dengan keadaan barang atau jasa.","Sampaikan keberatan kepada pelaku usaha.","Laporkan melalui saluran pengaduan yang relevan jika diperlukan."],
+basis:"UU No. 8 Tahun 1999 tentang Perlindungan Konsumen."
+},
+{
+title:"Pengembalian Dana dan Pembatalan Transaksi",
+category:"Perlindungan Konsumen",
+summary:"Memahami ketentuan refund ketika transaksi tidak berjalan sebagaimana mestinya.",
+body:"Hak atas pengembalian dana tidak dapat disimpulkan hanya dari keinginan salah satu pihak. Perlu dilihat penyebab pembatalan, janji penjual, kondisi barang atau jasa, kebijakan yang sah, serta ketentuan perlindungan konsumen.",
+steps:["Periksa syarat pembatalan dan pengembalian dana.","Simpan bukti transaksi dan komunikasi.","Jelaskan alasan permintaan refund.","Ajukan permintaan melalui saluran resmi.","Jika ditolak, periksa dasar penolakan dan opsi pengaduan."],
+basis:"UU No. 8 Tahun 1999 tentang Perlindungan Konsumen dan ketentuan transaksi terkait."
+},
+{
+title:"Garansi dan Tanggung Jawab Pelaku Usaha",
+category:"Perlindungan Konsumen",
+summary:"Memahami jaminan produk dan tanggung jawab ketika barang mengalami masalah.",
+body:"Garansi dapat berasal dari ketentuan hukum maupun janji pelaku usaha. Konsumen perlu membaca ruang lingkup, jangka waktu, pengecualian, dan prosedur klaim garansi. Klausul garansi tidak boleh digunakan untuk mengabaikan hak konsumen yang dijamin hukum.",
+steps:["Simpan kartu garansi dan bukti pembelian.","Periksa jangka waktu serta cakupan garansi.","Dokumentasikan kerusakan atau masalah produk.","Ajukan klaim melalui pusat layanan resmi.","Simpan nomor laporan dan hasil pemeriksaan."],
+basis:"UU No. 8 Tahun 1999 tentang Perlindungan Konsumen."
+},
+{
+title:"Sengketa Konsumen dan Pengaduan",
+category:"Perlindungan Konsumen",
+summary:"Mengenali jalur pengaduan ketika konsumen dan pelaku usaha tidak mencapai kesepakatan.",
+body:"Sengketa konsumen dapat diselesaikan melalui komunikasi langsung, lembaga penyelesaian sengketa konsumen, atau jalur pengadilan sesuai ketentuan. Konsumen perlu menyiapkan bukti transaksi dan uraian kerugian agar pengaduan dapat dinilai.",
+steps:["Susun kronologi secara berurutan.","Kumpulkan bukti pembayaran dan komunikasi.","Ajukan pengaduan tertulis kepada pelaku usaha.","Pertimbangkan bantuan lembaga perlindungan konsumen.","Pelajari jalur penyelesaian yang sesuai dengan sengketa."],
+basis:"UU No. 8 Tahun 1999 tentang Perlindungan Konsumen."
+},
+{
+title:"Data Pribadi Konsumen",
+category:"Perlindungan Konsumen",
+summary:"Pentingnya menjaga informasi pelanggan dalam transaksi barang dan jasa.",
+body:"Data pribadi harus diproses berdasarkan ketentuan perlindungan data pribadi. Pelaku usaha perlu memahami dasar pemrosesan, tujuan pengumpulan, keamanan, penyimpanan, serta pemenuhan hak subjek data.",
+steps:["Kumpulkan data sesuai kebutuhan yang sah.","Jelaskan tujuan penggunaan data.","Batasi akses kepada pihak yang berwenang.","Lindungi data dari akses atau pengungkapan tanpa hak.","Sediakan mekanisme untuk permintaan terkait data pribadi."],
+basis:"UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi."
+},
+{
+title:"Penipuan dalam Transaksi Online",
+category:"Perlindungan Konsumen",
+summary:"Mengenali tanda transaksi mencurigakan dan langkah awal setelah mengalami kerugian.",
+body:"Penipuan transaksi online dapat terjadi melalui identitas palsu, penawaran fiktif, atau informasi yang sengaja menyesatkan. Tidak setiap transaksi gagal merupakan penipuan; perlu dilihat unsur kesengajaan, rangkaian perbuatan, dan bukti yang tersedia.",
+steps:["Hentikan pengiriman uang tambahan sampai situasi jelas.","Simpan percakapan, bukti transfer, dan identitas akun.","Hubungi penyedia layanan pembayaran atau bank melalui kanal resmi.","Buat laporan kepada pihak berwenang jika terdapat dugaan tindak pidana.","Waspadai pihak yang menjanjikan pengembalian dana dengan meminta biaya tambahan."],
+basis:"Ketentuan pidana dalam KUHP dan peraturan terkait transaksi elektronik, sesuai fakta perkara."
+},
+{
+title:"Perlindungan Konsumen pada Jasa Digital",
+category:"Perlindungan Konsumen",
+summary:"Hak pengguna layanan aplikasi, langganan, dan produk berbasis digital.",
+body:"Layanan digital dapat melibatkan pembayaran berulang, pembatasan akses, pengumpulan data, dan ketentuan penggunaan. Konsumen perlu memahami informasi layanan dan mekanisme pengaduan sebelum menyetujui transaksi.",
+steps:["Baca ketentuan layanan dan biaya langganan.","Periksa mekanisme pembatalan otomatis.","Simpan bukti pembayaran.","Dokumentasikan gangguan atau layanan yang tidak sesuai.","Ajukan keluhan melalui kanal resmi penyedia."],
+basis:"UU Perlindungan Konsumen, UU PDP, dan peraturan transaksi elektronik."
+},
+{
+title:"Transaksi Elektronik dan Kontrak Digital",
+category:"Hukum Digital",
+summary:"Memahami kesepakatan yang dibuat melalui sistem elektronik.",
+body:"Kontrak elektronik merupakan bentuk kesepakatan yang dibuat melalui sistem elektronik sesuai ketentuan hukum. Pengguna perlu memperhatikan identitas pihak, persetujuan, isi kontrak, rekam transaksi, dan ketentuan yang berlaku.",
+steps:["Periksa identitas penyedia layanan.","Baca ketentuan sebelum menekan tombol persetujuan.","Simpan salinan atau tangkapan layar kontrak.","Pastikan transaksi tercatat.","Gunakan saluran resmi apabila ingin mengajukan keberatan."],
+basis:"UU ITE beserta perubahannya dan peraturan pelaksana terkait."
+},
+{
+title:"Penyalahgunaan Data Pribadi",
+category:"Hukum Digital",
+summary:"Apa yang perlu diperhatikan ketika data pribadi digunakan tanpa dasar yang jelas.",
+body:"Pemrosesan data pribadi harus memiliki dasar yang sah dan dilakukan sesuai tujuan yang ditentukan. Penyalahgunaan dapat berupa pengumpulan, pengungkapan, atau penggunaan data yang tidak sesuai ketentuan. Penanganan perlu memperhatikan jenis data dan peristiwa yang terjadi.",
+steps:["Catat jenis data yang diduga disalahgunakan.","Simpan bukti komunikasi atau pemberitahuan.","Hubungi pengendali data melalui kanal resmi.","Minta penjelasan atau tindakan sesuai hak yang tersedia.","Laporkan kepada otoritas atau pihak berwenang jika diperlukan."],
+basis:"UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi."
+},
+{
+title:"Pencemaran Nama Baik di Ruang Digital",
+category:"Hukum Digital",
+summary:"Memahami risiko hukum atas unggahan atau pernyataan yang menyerang kehormatan seseorang.",
+body:"Pernyataan di ruang digital dapat menimbulkan persoalan hukum, tetapi penilaiannya tidak cukup hanya karena seseorang merasa tersinggung. Konteks, isi pernyataan, identitas pihak, unsur yang disyaratkan undang-undang, dan ketentuan terbaru harus diperiksa secara cermat.",
+steps:["Simpan bukti unggahan secara utuh beserta konteksnya.","Catat waktu, akun, dan media tempat konten muncul.","Hindari membalas dengan ancaman atau serangan pribadi.","Gunakan mekanisme pelaporan platform jika diperlukan.","Mintalah pendampingan hukum sebelum mengambil langkah formal."],
+basis:"UU ITE beserta perubahannya dan ketentuan pidana terkait yang berlaku."
+},
+{
+title:"Bukti Elektronik dalam Perselisihan",
+category:"Hukum Digital",
+summary:"Peran pesan, email, dokumen digital, dan rekaman elektronik dalam pembuktian.",
+body:"Informasi dan dokumen elektronik dapat memiliki kedudukan sebagai alat bukti sesuai ketentuan hukum. Keaslian, integritas, cara memperoleh, dan relevansinya terhadap perkara perlu diperhatikan.",
+steps:["Simpan file asli tanpa mengubah isinya.","Catat sumber dan waktu perolehan bukti.","Buat salinan cadangan secara aman.","Jangan memotong konteks yang dapat mengubah makna.","Mintalah bantuan ahli apabila keaslian bukti dipersoalkan."],
+basis:"UU ITE beserta perubahannya dan hukum acara yang relevan."
+},
+{
+title:"Keamanan Akun dan Tanggung Jawab Pengguna",
+category:"Hukum Digital",
+summary:"Kebiasaan dasar untuk mengurangi risiko pengambilalihan akun digital.",
+body:"Pengguna dan penyedia layanan memiliki peran dalam menjaga keamanan akun. Penggunaan kata sandi kuat, autentikasi tambahan, dan kewaspadaan terhadap pesan palsu dapat membantu mengurangi risiko. Jika terjadi akses tanpa izin, dokumentasi kejadian penting untuk penanganan.",
+steps:["Gunakan kata sandi unik untuk setiap layanan.","Aktifkan autentikasi dua faktor jika tersedia.","Jangan membagikan kode verifikasi.","Periksa perangkat dan sesi yang terhubung.","Laporkan akses tidak sah melalui kanal resmi."],
+basis:"UU ITE dan UU Pelindungan Data Pribadi sesuai konteks."
+},
+{
+title:"Penipuan Identitas di Media Sosial",
+category:"Hukum Digital",
+summary:"Langkah awal ketika seseorang menggunakan identitas atau foto orang lain secara tidak sah.",
+body:"Penggunaan identitas atau foto orang lain dapat berkaitan dengan data pribadi, hak atas potret, hak cipta, atau tindak pidana, bergantung pada cara dan tujuan penggunaannya. Tidak semua penggunaan memiliki akibat hukum yang sama.",
+steps:["Simpan tautan akun dan tangkapan layar.","Dokumentasikan bentuk penyalahgunaan identitas.","Laporkan akun melalui fitur platform.","Berikan pemberitahuan kepada orang yang mungkin terdampak.","Pertimbangkan laporan kepada pihak berwenang jika terdapat kerugian atau dugaan tindak pidana."],
+basis:"UU PDP, UU Hak Cipta, UU ITE, dan ketentuan terkait sesuai fakta."
+},
+{
+title:"Kebebasan Berekspresi dan Batas Hukumnya",
+category:"Hukum Digital",
+summary:"Memahami bahwa kebebasan berpendapat tetap harus memperhatikan hak orang lain dan hukum.",
+body:"Kebebasan berekspresi merupakan hak yang dijamin konstitusi dan instrumen HAM. Pelaksanaannya dapat tunduk pada pembatasan yang sah untuk melindungi hak orang lain dan kepentingan yang diakui hukum. Pembatasan harus dinilai berdasarkan aturan dan konteks konkret.",
+steps:["Bedakan kritik, pendapat, tuduhan fakta, dan ancaman.","Pastikan informasi yang disampaikan memiliki dasar.","Hindari menyebarkan data pribadi tanpa alasan yang sah.","Periksa konteks dan ketentuan hukum sebelum memublikasikan.","Gunakan mekanisme klarifikasi apabila terjadi perselisihan."],
+basis:"UUD NRI 1945, UU No. 39 Tahun 1999 tentang HAM, dan peraturan terkait."
+},
+{
+title:"Tanggung Jawab atas Konten yang Diunggah",
+category:"Hukum Digital",
+summary:"Mengapa pembuat dan penyebar konten perlu memperhatikan isi serta sumber informasi.",
+body:"Konten digital dapat menimbulkan konsekuensi ketika melanggar hak orang lain atau ketentuan hukum. Tanggung jawab bergantung pada bentuk konten, pengetahuan, tindakan, dan aturan yang berlaku.",
+steps:["Periksa kebenaran informasi sebelum membagikan.","Pastikan penggunaan materi pihak ketiga memiliki dasar.","Lindungi data pribadi dalam konten.","Hindari tuduhan yang tidak dapat dipertanggungjawabkan.","Perbaiki atau klarifikasi informasi yang terbukti keliru."],
+basis:"UU ITE, UU Hak Cipta, UU PDP, dan peraturan terkait."
+},
+{
+title:"Hak dan Kewajiban dalam Hukum",
+category:"Dasar Hukum",
+summary:"Memahami hubungan antara hak yang dimiliki dan kewajiban yang harus dilaksanakan.",
+body:"Hak merupakan kepentingan atau kewenangan yang diakui hukum, sedangkan kewajiban merupakan sesuatu yang harus dilakukan atau dipenuhi. Dalam hubungan hukum, hak satu pihak dapat berhubungan dengan kewajiban pihak lain.",
+steps:["Identifikasi hubungan hukum yang terjadi.","Tentukan hak masing-masing pihak.","Periksa kewajiban yang harus dipenuhi.","Cari aturan yang mengatur hubungan tersebut.","Gunakan mekanisme hukum yang tersedia jika terjadi pelanggaran."],
+basis:"UUD NRI 1945 dan peraturan perundang-undangan sesuai bidang."
+},
+{
+title:"Subjek dan Objek Hukum",
+category:"Dasar Hukum",
+summary:"Mengenali siapa yang dapat memiliki hak dan apa yang menjadi objek hubungan hukum.",
+body:"Subjek hukum merupakan pihak yang dapat memiliki hak dan kewajiban, seperti manusia dan badan hukum. Objek hukum merupakan sesuatu yang menjadi sasaran hubungan hukum, sepanjang diakui oleh ketentuan hukum.",
+steps:["Identifikasi pihak yang terlibat.","Periksa kapasitas atau kedudukan hukumnya.","Tentukan objek yang menjadi pokok hubungan.","Periksa aturan khusus atas objek tersebut.","Pastikan pihak yang bertindak memiliki kewenangan."],
+basis:"KUHPerdata dan peraturan yang mengatur badan hukum atau objek terkait."
+},
+{
+title:"Perbuatan Melawan Hukum",
+category:"Dasar Hukum",
+summary:"Memahami dasar tanggung jawab perdata akibat perbuatan yang melanggar hukum.",
+body:"Perbuatan melawan hukum dapat menimbulkan kewajiban mengganti kerugian apabila unsur-unsurnya terpenuhi. Penilaian umumnya memperhatikan adanya perbuatan melawan hukum, kesalahan, kerugian, dan hubungan sebab akibat.",
+steps:["Uraikan tindakan atau kelalaian yang dipersoalkan.","Identifikasi hak atau kepentingan yang dilanggar.","Dokumentasikan bentuk kerugian.","Periksa hubungan sebab akibat.","Pertimbangkan konsultasi hukum sebelum mengajukan tuntutan."],
+basis:"Pasal 1365 KUHPerdata."
+},
+{
+title:"Tanggung Jawab Perdata atas Kerugian",
+category:"Dasar Hukum",
+summary:"Bagaimana kerugian dapat menjadi dasar tuntutan dalam hubungan hukum.",
+body:"Tanggung jawab perdata dapat muncul karena pelanggaran perjanjian atau perbuatan melawan hukum. Dasar tuntutan, jenis kerugian, dan pembuktiannya bergantung pada hubungan hukum dan fakta yang terjadi.",
+steps:["Tentukan dasar tanggung jawab yang digunakan.","Rinci kerugian yang benar-benar dialami.","Kumpulkan dokumen pendukung.","Identifikasi pihak yang bertanggung jawab.","Periksa upaya penyelesaian yang tersedia."],
+basis:"KUHPerdata, termasuk Pasal 1243 dan Pasal 1365 sesuai dasar perkara."
+},
+{
+title:"Kedudukan Hukum dan Kecakapan Bertindak",
+category:"Dasar Hukum",
+summary:"Pentingnya memastikan seseorang berwenang melakukan tindakan hukum tertentu.",
+body:"Kecakapan bertindak berkaitan dengan kemampuan seseorang melakukan tindakan hukum atas namanya sendiri. Penilaian harus memperhatikan ketentuan KUHPerdata dan peraturan khusus yang berlaku, termasuk aturan mengenai usia dan tindakan hukum tertentu.",
+steps:["Periksa identitas dan kapasitas pihak.","Tentukan jenis tindakan hukum yang dilakukan.","Periksa apakah diperlukan persetujuan atau perwakilan.","Pastikan kewenangan pihak yang menandatangani dokumen.","Minta pemeriksaan profesional jika status hukumnya tidak jelas."],
+basis:"KUHPerdata dan peraturan khusus sesuai tindakan hukum."
+},
+{
+title:"Penyelesaian Sengketa melalui Mediasi",
+category:"Dasar Hukum",
+summary:"Alternatif penyelesaian perselisihan melalui bantuan pihak ketiga yang netral.",
+body:"Mediasi merupakan proses penyelesaian sengketa dengan bantuan mediator yang netral. Mediator membantu para pihak berkomunikasi dan mencari kesepakatan, tetapi tidak memutus sengketa seperti hakim.",
+steps:["Pastikan para pihak bersedia mengikuti proses mediasi.","Tentukan pokok masalah dan kepentingan masing-masing.","Siapkan dokumen pendukung.","Bahas pilihan penyelesaian secara terbuka.","Tuangkan kesepakatan secara tertulis jika tercapai."],
+basis:"UU No. 30 Tahun 1999 dan peraturan mediasi yang relevan, termasuk aturan mediasi di pengadilan."
+},
+{
+title:"Hak Asasi Manusia dalam Kehidupan Sehari-hari",
+category:"Dasar Hukum",
+summary:"Penerapan prinsip penghormatan martabat dan hak dasar manusia.",
+body:"Hak asasi manusia melekat pada setiap manusia dan harus dihormati. Pemahaman HAM membantu mengenali perlindungan atas kebebasan, persamaan, rasa aman, dan hak lainnya dalam hubungan dengan negara maupun sesama warga.",
+steps:["Identifikasi hak yang berkaitan dengan peristiwa.","Periksa tindakan yang diduga membatasi hak.","Cari dasar hukum dan batas pembatasan yang sah.","Dokumentasikan kejadian secara aman.","Gunakan mekanisme pengaduan atau bantuan hukum yang relevan."],
+basis:"UUD NRI 1945 dan UU No. 39 Tahun 1999 tentang Hak Asasi Manusia."
+}
 ];
 
-let qi=0,answers=[];
+// RENDER ARTICLES
+function renderArticles() {
+  const grid = document.getElementById('articleGrid');
+  const search = document.getElementById('articleSearch').value.toLowerCase().trim();
+  const category = document.getElementById('categoryFilter').value;
 
-function renderQuestion(){
- const area=document.getElementById("questionArea");
- if(!area)return;
+  const filtered = articles.filter(article => {
+    const matchCategory = category === 'all' || article.category === category;
+    const matchSearch = (article.title + ' ' + article.summary + ' ' + article.category).toLowerCase().includes(search);
+    return matchCategory && matchSearch;
+  });
 
- document.getElementById("progress").style.width=((qi+1)/questions.length*100)+"%";
- const q=questions[qi];
+  document.getElementById('resultCount').textContent =
+    `Menampilkan ${filtered.length} dari ${articles.length} artikel`;
 
- area.innerHTML=`<div class="eyebrow">Pertanyaan ${qi+1} dari ${questions.length}</div><div class="question">${q.q}</div><div class="choices">${q.opts.map((o,i)=>`<button class="choice ${answers[qi]===i?'selected':''}" onclick="chooseAnswer(${i})">${o}</button>`).join("")}</div>`;
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-state"><h3>Artikel tidak ditemukan</h3><p style="margin-top:8px">Coba kata kunci atau kategori lainnya.</p></div>';
+    return;
+  }
 
- document.getElementById("prevBtn").disabled=qi===0;
- document.getElementById("nextBtn").style.display="inline-flex";
- document.getElementById("nextBtn").textContent=qi===questions.length-1?"Lihat Hasil":"Selanjutnya →";
- document.getElementById("checkerResult").style.display="none";
+  grid.innerHTML = filtered.map((article, index) => {
+    const realIndex = articles.indexOf(article);
+    return `
+      <article class="article-card">
+        <div class="article-number">ARTICLE ${String(realIndex + 1).padStart(2,'0')}</div>
+        <span class="category-tag">${article.category}</span>
+        <h3>${article.title}</h3>
+        <p>${article.summary}</p>
+        <button class="text-link" onclick="openArticle(${realIndex})">Read Full Article →</button>
+      </article>
+    `;
+  }).join('');
 }
 
-function chooseAnswer(i){
- answers[qi]=i;
- renderQuestion();
-}
-
-function prevQuestion(){
- if(qi>0){qi--;renderQuestion()}
-}
-
-function nextQuestion(){
- if(answers[qi]===undefined){
-  alert("Silakan pilih salah satu jawaban terlebih dahulu.");
-  return;
- }
-
- if(qi<questions.length-1){
-  qi++;
-  renderQuestion();
-  return;
- }
-
- const gaps=answers.filter(a=>a>0).length;
- const result=document.getElementById("checkerResult");
- result.style.display="block";
-
- result.innerHTML=`<strong>${gaps===0?"Dasar kesepakatan sudah cukup terstruktur.":gaps<=2?"Ada beberapa hal yang perlu diperjelas.":"Ada beberapa aspek penting yang perlu mendapat perhatian."}</strong><p style="margin-top:9px">Periksa kembali kesepakatan tertulis, ruang lingkup pekerjaan, pembayaran, dan penggunaan hasil karya. Simpan bukti komunikasi serta dokumen proyek. Untuk menilai situasi hukum konkret, pertimbangkan konsultasi dengan profesional hukum.</p><button class="btn btn-outline" style="margin-top:15px" onclick="qi=0;answers=[];renderQuestion()">Ulangi pemeriksaan</button>`;
-
- document.getElementById("nextBtn").style.display="none";
-}
-
-function submitRequest(e){
- e.preventDefault();
- alert("Terima kasih! Ini merupakan formulir demonstrasi. Pesan belum dikirim atau disimpan.");
- e.target.reset();
-}
-
-// ===================================
-// CONTRACT TEMPLATE LIBRARY
-// ===================================
-
-const contractTemplates=[
-
-{
- title:"Freelance Service Agreement",
- category:"Kontrak",
- icon:"📄",
- description:"Contoh perjanjian jasa antara freelancer dan klien.",
- filename:"Freelance_Service_Agreement.txt",
- content:`FREELANCE SERVICE AGREEMENT
-PERJANJIAN JASA FREELANCE
-
-Nomor: [Nomor Perjanjian]
-
-Pada hari [Hari], tanggal [Tanggal], para pihak:
-
-PIHAK PERTAMA (KLIEN)
-Nama: [Nama Klien]
-Alamat: [Alamat]
-Kontak: [Email/Telepon]
-
-PIHAK KEDUA (FREELANCER)
-Nama: [Nama Freelancer]
-Alamat: [Alamat]
-Kontak: [Email/Telepon]
-
-PASAL 1
-RUANG LINGKUP PEKERJAAN
-
-Pihak Kedua bersedia melaksanakan pekerjaan berupa:
-[Jelaskan jenis pekerjaan, hasil, dan spesifikasi].
-
-PASAL 2
-JANGKA WAKTU
-
-Pekerjaan dimulai pada [Tanggal Mulai] dan ditargetkan selesai pada [Tanggal Selesai].
-
-PASAL 3
-NILAI DAN PEMBAYARAN
-
-Nilai jasa disepakati sebesar Rp[Nominal].
-Pembayaran dilakukan melalui [Metode] dengan jadwal [Jadwal Pembayaran].
-
-PASAL 4
-REVISI PEKERJAAN
-
-Jumlah revisi yang termasuk dalam kesepakatan adalah [Jumlah] kali.
-Perubahan di luar ruang lingkup dibicarakan dan disepakati kembali.
-
-PASAL 5
-HAK CIPTA DAN PENGGUNAAN KARYA
-
-Penggunaan, pemberian izin, atau pengalihan hak atas hasil karya harus dijelaskan dan disepakati secara tertulis oleh para pihak.
-
-PASAL 6
-PEMBATALAN PERJANJIAN
-
-Pembatalan dilakukan dengan pemberitahuan kepada pihak lainnya. Penyelesaian pekerjaan dan pembayaran yang telah menjadi kewajiban dibicarakan berdasarkan kesepakatan.
-
-PASAL 7
-PENYELESAIAN PERSELISIHAN
-
-Para pihak terlebih dahulu mengupayakan penyelesaian secara musyawarah.
-
-PASAL 8
-PENUTUP
-
-Perjanjian dibuat dan disetujui oleh kedua pihak tanpa paksaan.
-
-PIHAK PERTAMA                 PIHAK KEDUA
-
-[Nama Klien]                  [Nama Freelancer]
-
-Tanda tangan:                 Tanda tangan:
-
-Catatan: Contoh edukatif. Sesuaikan dengan kebutuhan dan tinjau ketentuan hukum yang berlaku.`
-},
-
-{
- title:"Creative Project Brief",
- category:"Proyek",
- icon:"📋",
- description:"Dokumen untuk menjelaskan kebutuhan, target, dan ruang lingkup proyek.",
- filename:"Creative_Project_Brief.txt",
- content:`CREATIVE PROJECT BRIEF
-
-1. INFORMASI PROYEK
-
-Nama Proyek: [Nama Proyek]
-Nama Klien: [Nama Klien]
-Nama Freelancer: [Nama Freelancer]
-Tanggal Mulai: [Tanggal]
-Target Penyelesaian: [Tanggal]
-
-2. DESKRIPSI PROYEK
-
-[Jelaskan gambaran umum proyek dan tujuan yang ingin dicapai.]
-
-3. RUANG LINGKUP PEKERJAAN
-
-Jenis Pekerjaan: [Jenis Pekerjaan]
-Jumlah Hasil: [Jumlah]
-Format Hasil: [PDF/JPG/PNG/MP4/dll.]
-Spesifikasi: [Kebutuhan teknis]
-
-4. REFERENSI DAN KONSEP
-
-[Jelaskan referensi, gaya, tema, atau konsep yang diinginkan.]
-
-5. JADWAL PEKERJAAN
-
-Tahap 1: [Deskripsi dan tanggal]
-Tahap 2: [Deskripsi dan tanggal]
-Tahap 3: [Deskripsi dan tanggal]
-
-6. KETENTUAN REVISI
-
-Jumlah Revisi: [Jumlah]
-Batas Pengajuan Revisi: [Tanggal]
-Ketentuan Tambahan: [Keterangan]
-
-7. PERSETUJUAN
-
-Dokumen ini digunakan sebagai acuan pelaksanaan pekerjaan dan perlu disetujui kedua pihak.
-
-Klien: [Nama dan Tanda Tangan]
-Freelancer: [Nama dan Tanda Tangan]
-
-Catatan: Perubahan ruang lingkup sebaiknya disepakati secara tertulis.`
-},
-
-{
- title:"Payment & Revision Agreement",
- category:"Pembayaran",
- icon:"💳",
- description:"Format kesepakatan pembayaran, termin, dan ketentuan revisi.",
- filename:"Payment_Revision_Agreement.txt",
- content:`PAYMENT & REVISION AGREEMENT
-
-1. INFORMASI PARA PIHAK
-
-Nama Klien: [Nama]
-Nama Freelancer: [Nama]
-Nama Proyek: [Nama Proyek]
-
-2. NILAI PEKERJAAN
-
-Total Biaya: Rp[Nominal]
-
-3. JADWAL PEMBAYARAN
-
-Pembayaran Awal: Rp[Nominal]
-Tanggal: [Tanggal]
-
-Pembayaran Tahap Kedua: Rp[Nominal]
-Tanggal: [Tanggal]
-
-Pelunasan: Rp[Nominal]
-Tanggal: [Tanggal]
-
-4. METODE PEMBAYARAN
-
-Metode: [Transfer/Tunai/Metode Lain]
-Informasi Pembayaran: [Keterangan]
-
-5. KETENTUAN REVISI
-
-Jumlah Revisi: [Jumlah]
-Batas Waktu Revisi: [Waktu]
-Biaya Revisi Tambahan: Rp[Nominal]
-
-6. PEKERJAAN TAMBAHAN
-
-Permintaan pekerjaan di luar kesepakatan awal perlu dibicarakan mengenai biaya dan waktu tambahan sebelum dilaksanakan.
-
-7. PERSETUJUAN
-
-Klien: [Nama dan Tanda Tangan]
-Freelancer: [Nama dan Tanda Tangan]
-
-Catatan: Ketentuan pembayaran dan revisi perlu diselaraskan dengan perjanjian utama.`
-},
-
-{
- title:"Project Handover Document",
- category:"Dokumen",
- icon:"📁",
- description:"Dokumen pencatatan penyerahan hasil pekerjaan kepada klien.",
- filename:"Project_Handover_Document.txt",
- content:`PROJECT HANDOVER DOCUMENT
-BERITA ACARA SERAH TERIMA PEKERJAAN
-
-Nomor: [Nomor Dokumen]
-
-Pada tanggal [Tanggal], dilakukan serah terima hasil pekerjaan antara:
-
-PIHAK PERTAMA
-Nama: [Nama Klien]
-Alamat: [Alamat]
-
-PIHAK KEDUA
-Nama: [Nama Freelancer]
-Alamat: [Alamat]
-
-1. INFORMASI PEKERJAAN
-
-Nama Proyek: [Nama Proyek]
-Jenis Pekerjaan: [Jenis Pekerjaan]
-Tanggal Penyelesaian: [Tanggal]
-
-2. DAFTAR HASIL PEKERJAAN
-
-1. [Nama Hasil Pekerjaan]
-2. [Nama Hasil Pekerjaan]
-3. [Nama Hasil Pekerjaan]
-
-Format File: [PDF/JPG/PNG/MP4/dll.]
-
-3. KONDISI PENYERAHAN
-
-Penyerahan dilakukan melalui [Media Penyerahan].
-Keterangan tambahan: [Keterangan].
-
-4. CATATAN
-
-[Masukkan catatan mengenai hasil pekerjaan atau hal yang masih perlu diselesaikan.]
-
-5. PERSETUJUAN SERAH TERIMA
-
-Kedua pihak menyatakan telah membaca dan memahami isi dokumen ini.
-
-PIHAK PERTAMA                 PIHAK KEDUA
-
-[Nama Klien]                  [Nama Freelancer]
-
-Tanda tangan:                 Tanda tangan:
-
-Catatan: Dokumen ini merupakan contoh pencatatan serah terima, bukan bukti otomatis bahwa seluruh kewajiban kontraktual telah terpenuhi.`
-},
-
-{
- title:"Non-Disclosure Agreement",
- category:"Kontrak",
- icon:"🔒",
- description:"Contoh kesepakatan menjaga kerahasiaan informasi proyek.",
- filename:"Non_Disclosure_Agreement.txt",
- content:`NON-DISCLOSURE AGREEMENT
-PERJANJIAN KERAHASIAAN
-
-Nomor: [Nomor Dokumen]
-
-Para pihak:
-
-PIHAK PERTAMA
-Nama: [Nama]
-Alamat: [Alamat]
-
-PIHAK KEDUA
-Nama: [Nama]
-Alamat: [Alamat]
-
-PASAL 1
-INFORMASI RAHASIA
-
-Informasi rahasia meliputi informasi proyek, materi kerja, data bisnis, konsep, dan informasi lain yang disepakati sebagai rahasia oleh para pihak.
-
-PASAL 2
-KEWAJIBAN KERAHASIAAN
-
-Penerima informasi wajib menjaga informasi yang diterima dan tidak mengungkapkannya kepada pihak lain tanpa persetujuan tertulis, kecuali diwajibkan oleh hukum.
-
-PASAL 3
-PENGGUNAAN INFORMASI
-
-Informasi hanya digunakan untuk tujuan pelaksanaan kerja sama yang telah disepakati.
-
-PASAL 4
-PENGECUALIAN
-
-Kewajiban tidak berlaku terhadap informasi yang telah tersedia secara sah untuk umum atau telah dimiliki penerima secara sah tanpa kewajiban kerahasiaan.
-
-PASAL 5
-JANGKA WAKTU
-
-Kewajiban kerahasiaan berlaku sejak [Tanggal] sampai [Jangka Waktu], dengan memperhatikan sifat informasi dan ketentuan hukum yang berlaku.
-
-PASAL 6
-PENYELESAIAN PERSELISIHAN
-
-Para pihak mengutamakan penyelesaian secara musyawarah.
-
-PASAL 7
-PENUTUP
-
-Perjanjian disetujui secara sadar dan tanpa paksaan.
-
-PIHAK PERTAMA                 PIHAK KEDUA
-
-[Nama]                        [Nama]
-
-Tanda tangan:                 Tanda tangan:
-
-Catatan: Sesuaikan ruang lingkup informasi dan pengecualian dengan keadaan konkret.`
-},
-
-{
- title:"Copyright & Usage Permission",
- category:"Hak Cipta",
- icon:"©",
- description:"Contoh pencatatan izin penggunaan karya kreatif.",
- filename:"Copyright_Usage_Permission.txt",
- content:`COPYRIGHT & USAGE PERMISSION
-PERSETUJUAN PENGGUNAAN KARYA
-
-1. IDENTITAS PARA PIHAK
-
-Pencipta/Pemberi Izin:
-Nama: [Nama]
-Alamat: [Alamat]
-
-Penerima Izin:
-Nama: [Nama]
-Alamat: [Alamat]
-
-2. IDENTITAS KARYA
-
-Nama Karya: [Nama Karya]
-Jenis Karya: [Desain/Foto/Ilustrasi/Tulisan/Lainnya]
-Tanggal Pembuatan: [Tanggal]
-
-3. RUANG LINGKUP IZIN
-
-Penggunaan yang diizinkan:
-[Jelaskan tujuan penggunaan karya].
-
-Media Penggunaan:
-[Jelaskan media atau platform].
-
-Wilayah Penggunaan:
-[Jelaskan wilayah].
-
-Jangka Waktu:
-[Jelaskan jangka waktu].
-
-4. PEMBATASAN PENGGUNAAN
-
-Penerima izin tidak diperkenankan menggunakan karya di luar ruang lingkup izin yang disepakati tanpa persetujuan yang diperlukan.
-
-5. KREDIT DAN ATRIBUSI
-
-Ketentuan pencantuman nama pencipta:
-[Jelaskan ketentuannya].
-
-6. IMBALAN
-
-Imbalan atau biaya izin:
-[Nominal atau keterangan tanpa imbalan].
-
-7. PERSETUJUAN
-
-Pemberi Izin: [Nama dan Tanda Tangan]
-Penerima Izin: [Nama dan Tanda Tangan]
-
-Catatan: Izin penggunaan tidak selalu berarti pengalihan hak cipta. Tentukan ruang lingkupnya secara jelas dan tinjau berdasarkan hukum yang berlaku.`
-}
-
-];
-
-
-// ===================================
-// DISPLAY CONTRACT TEMPLATES
-// ===================================
-
-function renderContractTemplates(){
-
- const search=document.getElementById("templateSearch").value.toLowerCase();
- const category=document.getElementById("templateCategory").value;
- const grid=document.getElementById("templateGrid");
-
- const filtered=contractTemplates.filter(t=>{
-  const text=(t.title+" "+t.description+" "+t.category).toLowerCase();
-  return text.includes(search)&&(category==="Semua"||t.category===category);
- });
-
- document.getElementById("templateCount").textContent=
-  "Menampilkan "+filtered.length+" dari "+contractTemplates.length+" template";
-
- if(filtered.length===0){
-  grid.innerHTML=`<div class="template-empty"><h3>Template tidak ditemukan</h3><p>Coba kata kunci atau kategori lainnya.</p></div>`;
-  return;
- }
-
- grid.innerHTML=filtered.map(t=>{
-  const index=contractTemplates.indexOf(t);
-
-  return `
-   <div class="template-card">
-    <div class="template-card-icon">${t.icon}</div>
-    <div class="template-category">${t.category}</div>
-    <h3>${t.title}</h3>
-    <p>${t.description}</p>
-    <div class="template-actions">
-     <button class="btn btn-primary" onclick="previewContractTemplate(${index})">Lihat Template</button>
-     <button class="btn btn-outline" onclick="downloadContractTemplate(${index})">↓ Download</button>
+function openArticle(index) {
+  const a = articles[index];
+  document.getElementById('articleModalContent').innerHTML = `
+    <div class="eyebrow">${a.category}</div>
+    <h2>${a.title}</h2>
+    <div class="modal-content">
+      <h3>Gambaran Umum</h3>
+      <p>${a.body}</p>
+      <h3>Hal yang Perlu Diperhatikan</h3>
+      <ul>${a.steps.map(s => `<li>${s}</li>`).join('')}</ul>
+      <h3>Dasar Hukum</h3>
+      <p>${a.basis}</p>
+      <div class="notice">Artikel ini bersifat edukatif. Penerapan aturan harus disesuaikan dengan fakta dan peraturan terbaru.</div>
     </div>
-   </div>
   `;
- }).join("");
+  document.getElementById('articleModal').classList.add('show');
 }
 
-
-// ===================================
-// PREVIEW CONTRACT
-// ===================================
-
-let currentTemplateIndex=null;
-
-function previewContractTemplate(index){
-
- const template=contractTemplates[index];
- if(!template)return;
-
- currentTemplateIndex=index;
-
- document.getElementById("templatePreviewTitle").textContent=template.title;
- document.getElementById("templatePreviewDescription").textContent=template.description;
- document.getElementById("templatePreviewContent").textContent=template.content.trim();
-
- document.getElementById("contractTemplateModal").classList.add("show");
+function closeArticle() {
+  document.getElementById('articleModal').classList.remove('show');
 }
 
-function closeContractTemplateModal(){
- document.getElementById("contractTemplateModal").classList.remove("show");
+function closeArticleOutside(event) {
+  if (event.target.id === 'articleModal') closeArticle();
 }
 
+// ISSUE CHECKER DATA
+const issues = [
+{
+icon:"🎨",
+title:"Karya Desain Digunakan Tanpa Izin",
+category:"Hak Kekayaan Intelektual",
+problem:"Seorang desainer menemukan ilustrasi atau desain grafis miliknya digunakan oleh akun bisnis lain untuk promosi atau penjualan tanpa persetujuan. Desain tersebut sebelumnya dibuat sendiri atau berdasarkan pesanan klien.",
+analysis:"Permasalahan ini dapat berkaitan dengan hak cipta. Hal pertama yang perlu diperiksa adalah siapa pencipta dan pemegang hak ekonomi, apakah hak pernah dialihkan kepada klien, apakah ada lisensi, serta apakah penggunaan pihak lain termasuk penggunaan yang diperbolehkan hukum. Status karya dan perjanjian awal sangat menentukan.",
+risks:["Kesulitan membuktikan siapa pemegang hak yang berwenang.","Perbedaan pendapat mengenai apakah hak telah dialihkan kepada klien.","Karya telah disebarkan ulang sehingga dampak penggunaannya semakin luas.","Pengguna karya mungkin mengklaim telah memperoleh izin dari pihak lain."],
+evidence:["File asli atau file kerja desain.","Riwayat pembuatan dan tanggal pengerjaan.","Perjanjian dengan klien jika karya dibuat berdasarkan pesanan.","Tangkapan layar, tautan, dan tanggal penggunaan tanpa izin.","Bukti komunikasi dengan pihak yang menggunakan karya."],
+solutions:["Pastikan terlebih dahulu kedudukanmu sebagai pencipta atau pemegang hak yang berwenang.","Dokumentasikan penggunaan karya secara utuh, termasuk akun, tautan, dan tujuan penggunaannya.","Hubungi pihak yang menggunakan karya secara tertulis untuk meminta penjelasan.","Jika tidak ada izin, pertimbangkan permintaan penghentian penggunaan, atribusi, pembayaran lisensi, atau bentuk penyelesaian lain yang sesuai.","Apabila tidak tercapai kesepakatan, konsultasikan pilihan penegakan hak kepada advokat atau konsultan kekayaan intelektual."],
+basis:"UU No. 28 Tahun 2014 tentang Hak Cipta."
+},
+{
+icon:"💸",
+title:"Klien Tidak Membayar Hasil Pekerjaan",
+category:"Kontrak dan Perjanjian",
+problem:"Seorang freelancer telah menyelesaikan desain, tulisan, video, atau pekerjaan lain sesuai permintaan klien. Namun, setelah hasil pekerjaan diserahkan, klien tidak melakukan pembayaran sesuai waktu yang dijanjikan.",
+analysis:"Persoalan ini dapat dikategorikan sebagai dugaan wanprestasi apabila terdapat hubungan perjanjian dan kewajiban pembayaran yang tidak dipenuhi. Perlu diperiksa apakah pekerjaan telah diselesaikan sesuai kesepakatan, kapan pembayaran jatuh tempo, dan apakah ada ketentuan revisi atau persetujuan hasil pekerjaan.",
+risks:["Tidak adanya kontrak tertulis yang merinci nilai pekerjaan.","Klien menyatakan hasil pekerjaan belum sesuai.","Tidak jelas kapan pembayaran harus dilakukan.","Freelancer kesulitan membuktikan bahwa hasil telah diserahkan."],
+evidence:["Percakapan mengenai pemesanan dan harga.","Invoice atau rincian biaya.","File hasil pekerjaan dan bukti penyerahan.","Bukti persetujuan atau revisi dari klien.","Riwayat pengingat pembayaran."],
+solutions:["Susun kronologi sejak pemesanan hingga pekerjaan diserahkan.","Kumpulkan bukti bahwa pekerjaan telah dilakukan sesuai kesepakatan.","Kirim pengingat pembayaran secara tertulis dengan menyebutkan jumlah dan tanggal jatuh tempo.","Jika tidak ada tanggapan, pertimbangkan somasi yang menjelaskan kewajiban dan permintaan pemenuhan.","Apabila tetap tidak selesai, pertimbangkan negosiasi, mediasi, atau gugatan perdata berdasarkan nilai dan keadaan sengketa.","Untuk pekerjaan berikutnya, gunakan kontrak tertulis, uang muka, tahapan pembayaran, dan prosedur persetujuan hasil."],
+basis:"Pasal 1238, 1243, dan ketentuan terkait dalam KUHPerdata."
+},
+{
+icon:"📄",
+title:"Kesepakatan Kerja Sama Tidak Jelas",
+category:"Kontrak dan Perjanjian",
+problem:"Dua pihak bekerja sama dalam sebuah proyek, tetapi tidak pernah menjelaskan secara terperinci pembagian tugas, biaya, keuntungan, dan tanggung jawab. Ketika proyek berjalan, muncul perselisihan karena masing-masing memiliki pemahaman berbeda.",
+analysis:"Kesepakatan yang tidak jelas dapat menimbulkan kesulitan dalam menentukan prestasi yang harus dipenuhi. Keberadaan perjanjian lisan tetap perlu dinilai bersama bukti komunikasi, tindakan para pihak, pembayaran, dan pelaksanaan kerja sama.",
+risks:["Tidak jelas siapa yang bertanggung jawab atas pekerjaan tertentu.","Perhitungan keuntungan dan biaya diperdebatkan.","Tidak ada mekanisme pengambilan keputusan.","Sulit menentukan cara mengakhiri kerja sama."],
+evidence:["Percakapan awal mengenai kerja sama.","Bukti kontribusi modal atau tenaga.","Catatan pemasukan dan pengeluaran.","Dokumen proyek dan hasil pekerjaan.","Komunikasi mengenai pembagian keuntungan."],
+solutions:["Buat daftar seluruh kesepakatan yang pernah dibicarakan.","Pisahkan hal yang sudah disepakati dari hal yang masih diperdebatkan.","Lakukan pertemuan untuk menyamakan pemahaman.","Buat dokumen tertulis yang mengatur tugas, biaya, keuntungan, risiko, dan pengakhiran.","Jika kerugian telah terjadi, dokumentasikan dan bicarakan mekanisme penyelesaiannya.","Jika tidak tercapai kesepakatan, pertimbangkan mediasi atau konsultasi hukum."],
+basis:"Pasal 1313, 1320, dan 1338 KUHPerdata."
+},
+{
+icon:"🛍️",
+title:"Barang yang Diterima Tidak Sesuai Pesanan",
+category:"Perlindungan Konsumen",
+problem:"Konsumen membeli barang berdasarkan foto dan deskripsi penjual, tetapi barang yang diterima berbeda secara material dari informasi yang diberikan.",
+analysis:"Persoalan ini dapat berkaitan dengan kewajiban pelaku usaha memberikan informasi yang benar dan tanggung jawab atas barang yang ditawarkan. Penilaian perlu membandingkan deskripsi produk, bukti pemesanan, kondisi barang, dan ketentuan transaksi.",
+risks:["Penjual menolak bertanggung jawab.","Konsumen tidak menyimpan bukti deskripsi awal.","Perbedaan dianggap sebagai variasi yang wajar oleh penjual.","Batas waktu komplain terlewat."],
+evidence:["Tangkapan layar iklan atau deskripsi produk.","Bukti pesanan dan pembayaran.","Foto atau video kondisi barang.","Percakapan dengan penjual.","Ketentuan pengembalian atau penukaran barang."],
+solutions:["Dokumentasikan barang segera setelah diterima.","Bandingkan kondisi barang dengan informasi yang ditawarkan.","Ajukan komplain secara tertulis melalui platform atau penjual.","Sampaikan bentuk penyelesaian yang diminta, seperti penggantian atau pengembalian dana sesuai dasar yang berlaku.","Jika tidak ada penyelesaian, gunakan mekanisme pengaduan konsumen yang tersedia.","Simpan seluruh nomor laporan dan tanggapan penjual."],
+basis:"UU No. 8 Tahun 1999 tentang Perlindungan Konsumen."
+},
+{
+icon:"🔐",
+title:"Data Pribadi Digunakan Tanpa Persetujuan",
+category:"Hukum Digital",
+problem:"Seseorang mengetahui bahwa nomor telepon, foto, alamat email, atau informasi pribadinya digunakan oleh pihak lain untuk tujuan yang tidak pernah dijelaskan kepadanya.",
+analysis:"Perlu diperiksa jenis data yang digunakan, pihak yang mengendalikan data, tujuan pemrosesan, dasar pemrosesan, dan apakah terdapat kewajiban pemberitahuan atau perlindungan. Tidak semua pemrosesan data selalu mensyaratkan persetujuan sebagai satu-satunya dasar; dasar hukumnya harus diperiksa.",
+risks:["Data disebarkan lebih luas.","Identitas digunakan untuk menghubungi pihak lain.","Tidak diketahui siapa yang mengendalikan data.","Bukti penggunaan data sulit ditemukan."],
+evidence:["Tangkapan layar penggunaan data.","Tautan atau sumber tempat data ditampilkan.","Pemberitahuan privasi atau komunikasi dari penyedia layanan.","Catatan tanggal dan pihak yang diduga menggunakan data.","Bukti kerugian atau dampak yang dialami."],
+solutions:["Catat jenis data dan bentuk penggunaan yang dipermasalahkan.","Hubungi pengendali data melalui kanal resmi untuk meminta penjelasan.","Gunakan hak yang tersedia menurut ketentuan pelindungan data pribadi.","Amankan akun dan batasi penyebaran informasi tambahan.","Jika terdapat dugaan pelanggaran atau kerugian serius, pertimbangkan pengaduan kepada pihak berwenang dan konsultasi hukum."],
+basis:"UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi."
+},
+{
+icon:"📱",
+title:"Akun Media Sosial Palsu Menggunakan Identitas",
+category:"Hukum Digital",
+problem:"Seseorang menemukan akun yang memakai nama atau fotonya tanpa izin dan melakukan aktivitas yang dapat membuat orang lain mengira akun tersebut benar-benar miliknya.",
+analysis:"Keadaan ini dapat berkaitan dengan penyalahgunaan identitas, data pribadi, hak atas potret, atau tindak pidana tertentu. Penilaian hukum bergantung pada bentuk penggunaan, tujuan, kerugian, dan fakta yang dapat dibuktikan.",
+risks:["Orang lain tertipu oleh akun palsu.","Identitas digunakan untuk meminta uang atau informasi.","Konten yang diunggah merugikan reputasi korban.","Akun dapat menghapus bukti setelah dilaporkan."],
+evidence:["Tautan profil dan nama akun.","Tangkapan layar unggahan dan percakapan.","Tanggal akun ditemukan dan aktivitas yang dilakukan.","Keterangan pihak yang menerima pesan dari akun tersebut.","Bukti kerugian apabila ada."],
+solutions:["Dokumentasikan akun dan aktivitasnya sebelum mengajukan laporan.","Laporkan akun melalui fitur impersonation atau penyalahgunaan identitas pada platform.","Beritahukan kepada kontak yang mungkin menerima pesan dari akun palsu.","Jangan memberikan kode verifikasi atau informasi tambahan kepada akun tersebut.","Jika digunakan untuk penipuan atau menimbulkan kerugian, pertimbangkan laporan kepada pihak berwenang."],
+basis:"UU PDP, UU ITE beserta perubahannya, dan ketentuan lain sesuai fakta."
+},
+{
+icon:"⚠️",
+title:"Menerima Ancaman Melalui Pesan Digital",
+category:"Hukum Digital",
+problem:"Seseorang menerima pesan yang berisi ancaman atau tekanan dari akun lain melalui aplikasi pesan atau media sosial.",
+analysis:"Ancaman melalui media digital perlu dinilai berdasarkan isi pesan, konteks, identitas pengirim, keseriusan, dan ketentuan pidana yang berlaku. Jangan langsung menyimpulkan pasal tertentu tanpa memeriksa unsur dan fakta peristiwanya.",
+risks:["Ancaman berlanjut atau meningkat.","Korban menghapus pesan sehingga bukti hilang.","Korban membalas dengan tindakan yang memperburuk keadaan.","Ancaman menimbulkan risiko keselamatan."],
+evidence:["Simpan pesan asli dan informasi akun pengirim.","Catat waktu serta konteks percakapan.","Simpan tautan, nomor, dan identitas akun yang terlihat.","Catat saksi atau pihak yang mengetahui kejadian."],
+solutions:["Utamakan keselamatan diri dan jangan menemui pengirim sendirian.","Simpan bukti tanpa mengubah isi pesan.","Batasi komunikasi jika hal tersebut lebih aman.","Laporkan melalui fitur platform dan minta bantuan orang tepercaya.","Jika ancaman terasa segera atau keselamatan terancam, hubungi layanan darurat atau kepolisian setempat.","Mintalah pendampingan hukum untuk menentukan langkah formal."],
+basis:"Ketentuan pidana dalam KUHP dan peraturan terkait komunikasi elektronik, sesuai fakta dan hukum yang berlaku."
+},
+{
+icon:"🤝",
+title:"Sengketa Pembagian Keuntungan",
+category:"Bisnis dan Transaksi",
+problem:"Beberapa pihak menjalankan usaha bersama, tetapi salah satu pihak tidak memberikan laporan keuangan atau pembagian keuntungan sebagaimana yang sebelumnya dibicarakan.",
+analysis:"Inti persoalan terletak pada isi kesepakatan, bentuk kerja sama, kontribusi masing-masing pihak, dan dasar perhitungan keuntungan. Perlu dibedakan antara omzet, laba bersih, pengembalian modal, dan pembagian hasil.",
+risks:["Tidak ada laporan keuangan yang dapat diperiksa.","Perbedaan perhitungan biaya.","Tidak jelas apakah keuntungan sudah dapat dibagikan.","Hubungan kerja sama memburuk."],
+evidence:["Perjanjian atau percakapan mengenai pembagian hasil.","Bukti modal dan kontribusi masing-masing pihak.","Catatan transaksi usaha.","Laporan pemasukan dan pengeluaran.","Bukti permintaan laporan atau pembagian keuntungan."],
+solutions:["Periksa kembali rumusan pembagian keuntungan.","Susun data pemasukan, biaya, dan kontribusi yang tersedia.","Minta laporan keuangan secara tertulis dan berikan waktu yang wajar.","Lakukan rekonsiliasi bersama agar perbedaan perhitungan dapat diketahui.","Buat kesepakatan tertulis mengenai jadwal laporan dan pembayaran.","Jika ditemukan dugaan penyalahgunaan atau sengketa tidak terselesaikan, konsultasikan langkah hukum."],
+basis:"KUHPerdata dan perjanjian kerja sama para pihak."
+},
+{
+icon:"📷",
+title:"Foto atau Video Digunakan untuk Iklan",
+category:"Hak Kekayaan Intelektual",
+problem:"Foto atau video yang dibuat seorang fotografer atau videografer digunakan oleh perusahaan untuk promosi tanpa adanya kejelasan izin atau pembayaran.",
+analysis:"Persoalan perlu diperiksa dari sisi hak cipta, hak terkait jika relevan, isi kontrak pemotretan, serta kemungkinan adanya pengalihan atau lisensi. Kepemilikan file oleh klien tidak otomatis menjawab seluruh persoalan hak atas pemanfaatannya.",
+risks:["Tidak jelas apakah penggunaan komersial telah diizinkan.","Perjanjian hanya mengatur penyerahan file.","Karya digunakan di media atau wilayah yang tidak disepakati.","Sulit menentukan siapa pemegang hak ekonomi."],
+evidence:["File asli foto atau video.","Perjanjian jasa dan ruang lingkup lisensi.","Invoice dan bukti pembayaran.","Tangkapan layar iklan yang menggunakan karya.","Percakapan mengenai penggunaan hasil produksi."],
+solutions:["Periksa isi perjanjian mengenai kepemilikan dan lisensi.","Dokumentasikan iklan yang menggunakan karya.","Hubungi pihak pengguna untuk meminta penjelasan dasar penggunaan.","Jika penggunaan melampaui izin, ajukan pembicaraan mengenai penghentian atau lisensi tambahan.","Jika tidak tercapai kesepakatan, konsultasikan pilihan hukum yang tersedia."],
+basis:"UU No. 28 Tahun 2014 tentang Hak Cipta."
+},
+{
+icon:"🧾",
+title:"Pembatalan Pesanan Secara Sepihak",
+category:"Kontrak dan Perjanjian",
+problem:"Klien membatalkan pekerjaan yang sudah mulai dikerjakan, tetapi tidak ada kesepakatan yang jelas mengenai biaya pekerjaan yang telah dilakukan.",
+analysis:"Akibat pembatalan bergantung pada isi perjanjian, tahap pekerjaan, pembayaran yang telah diterima, serta alasan pembatalan. Perlu diperiksa apakah ada klausul pembatalan dan bagaimana para pihak mengatur biaya yang sudah timbul.",
+risks:["Tidak ada klausul pembatalan.","Pekerjaan telah menyita waktu dan biaya.","Uang muka diperdebatkan.","Tidak ada bukti persetujuan atas tahapan pekerjaan."],
+evidence:["Kesepakatan awal dan ruang lingkup pekerjaan.","Bukti pekerjaan yang telah diselesaikan.","Bukti biaya yang telah dikeluarkan.","Bukti uang muka atau pembayaran.","Percakapan mengenai pembatalan."],
+solutions:["Periksa klausul pembatalan dan pembayaran.","Rinci pekerjaan yang telah dilakukan sampai tanggal pembatalan.","Susun perhitungan biaya dan kewajiban yang masih tersisa.","Ajukan penyelesaian tertulis berdasarkan kesepakatan dan bukti.","Jika tidak tercapai kesepakatan, pertimbangkan mediasi atau konsultasi hukum."],
+basis:"KUHPerdata dan isi perjanjian para pihak."
+},
+{
+icon:"📢",
+title:"Iklan atau Promosi yang Menyesatkan",
+category:"Perlindungan Konsumen",
+problem:"Pelaku usaha mempromosikan produk dengan klaim manfaat atau kualitas yang tidak sesuai dengan keadaan sebenarnya.",
+analysis:"Perlu diperiksa apakah informasi promosi tidak benar, menyesatkan, atau menghilangkan informasi penting yang seharusnya diketahui konsumen. Jenis produk juga dapat memiliki aturan sektoral tersendiri.",
+risks:["Konsumen mengambil keputusan berdasarkan informasi keliru.","Klaim sulit dibuktikan.","Iklan telah tersebar melalui banyak media.","Terdapat ketentuan khusus untuk produk tertentu."],
+evidence:["Materi iklan dan tangkapan layar.","Deskripsi produk dan informasi kemasan.","Bukti pembelian.","Komunikasi dengan penjual.","Dokumen yang menunjukkan ketidaksesuaian klaim."],
+solutions:["Dokumentasikan materi promosi yang dipermasalahkan.","Bandingkan klaim dengan kondisi produk sebenarnya.","Ajukan pengaduan kepada pelaku usaha.","Minta klarifikasi dan penyelesaian yang sesuai.","Jika masalah tidak selesai, pertimbangkan saluran pengaduan konsumen atau otoritas sektoral."],
+basis:"UU No. 8 Tahun 1999 tentang Perlindungan Konsumen dan aturan sektoral yang relevan."
+},
+{
+icon:"💻",
+title:"Jasa Digital Tidak Diberikan Setelah Pembayaran",
+category:"Perlindungan Konsumen",
+problem:"Konsumen telah membayar layanan digital atau jasa online, tetapi layanan tidak diberikan sesuai waktu atau deskripsi yang dijanjikan.",
+analysis:"Perlu diperiksa apakah terdapat kesepakatan, kapan layanan harus diberikan, apakah penyedia memberikan alasan keterlambatan, dan apakah terdapat kebijakan pengembalian dana. Keadaan ini dapat menimbulkan persoalan kontraktual dan perlindungan konsumen.",
+risks:["Penyedia tidak merespons.","Bukti transaksi tidak lengkap.","Syarat layanan tidak dibaca.","Konsumen mengirim pembayaran tambahan karena janji penyelesaian."],
+evidence:["Bukti pembayaran.","Deskripsi layanan dan janji waktu pengerjaan.","Invoice atau konfirmasi pesanan.","Riwayat komunikasi.","Ketentuan pembatalan atau refund."],
+solutions:["Periksa kembali kesepakatan dan waktu pemenuhan layanan.","Kirim permintaan penyelesaian secara tertulis.","Simpan seluruh bukti transaksi dan komunikasi.","Hindari mengirim pembayaran tambahan tanpa dasar yang jelas.","Ajukan pengembalian dana atau penyelesaian sesuai kesepakatan dan hukum.","Gunakan mekanisme pengaduan platform atau konsumen jika diperlukan."],
+basis:"KUHPerdata dan UU No. 8 Tahun 1999 tentang Perlindungan Konsumen."
+}
+];
 
-// ===================================
-// DOWNLOAD CONTRACT
-// ===================================
-
-function downloadContractTemplate(index){
-
- const template=contractTemplates[index];
- if(!template)return;
-
- const blob=new Blob(
-  [template.content.trim()],
-  {type:"text/plain;charset=utf-8"}
- );
-
- const url=URL.createObjectURL(blob);
- const link=document.createElement("a");
-
- link.href=url;
- link.download=template.filename;
-
- document.body.appendChild(link);
- link.click();
- document.body.removeChild(link);
-
- setTimeout(()=>URL.revokeObjectURL(url),1000);
+function renderIssues() {
+  const grid = document.getElementById('issueGrid');
+  grid.innerHTML = issues.map((issue, index) => `
+    <button class="issue-card" onclick="openIssue(${index})">
+      <div class="feature-icon">${issue.icon}</div>
+      <span class="category-tag">${issue.category}</span>
+      <h3>${issue.title}</h3>
+      <p>${issue.problem.substring(0,115)}...</p>
+      <span class="text-link">Lihat Analisis dan Solusi →</span>
+    </button>
+  `).join('');
 }
 
-function downloadCurrentTemplate(){
- if(currentTemplateIndex===null)return;
- downloadContractTemplate(currentTemplateIndex);
+function openIssue(index) {
+  const issue = issues[index];
+  const detail = document.getElementById('issueDetail');
+
+  document.getElementById('issueDetailContent').innerHTML = `
+    <div class="eyebrow">${issue.category}</div>
+    <h2>${issue.title}</h2>
+
+    <div class="detail-section">
+      <h3>1. Gambaran Permasalahan</h3>
+      <p>${issue.problem}</p>
+    </div>
+
+    <div class="detail-section">
+      <h3>2. Analisis Hukum Awal</h3>
+      <p>${issue.analysis}</p>
+    </div>
+
+    <div class="detail-section">
+      <h3>3. Risiko dan Hal yang Perlu Diperhatikan</h3>
+      <ul>${issue.risks.map(x => `<li>${x}</li>`).join('')}</ul>
+    </div>
+
+    <div class="detail-section">
+      <h3>4. Bukti yang Sebaiknya Disiapkan</h3>
+      <ul>${issue.evidence.map(x => `<li>${x}</li>`).join('')}</ul>
+    </div>
+
+    <div class="detail-section">
+      <h3>5. Langkah Penyelesaian dan Solusi</h3>
+      <ol>${issue.solutions.map(x => `<li>${x}</li>`).join('')}</ol>
+    </div>
+
+    <div class="detail-section">
+      <h3>6. Dasar Hukum Awal</h3>
+      <p>${issue.basis}</p>
+    </div>
+
+    <div class="notice">
+      <strong>Catatan:</strong> Analisis ini merupakan panduan edukatif awal.
+      Kesimpulan hukum dan pilihan tindakan dapat berubah berdasarkan
+      bukti, perjanjian, keadaan khusus, dan peraturan yang berlaku.
+    </div>
+  `;
+
+  detail.classList.add('show');
+  detail.scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
+function closeIssue() {
+  document.getElementById('issueDetail').classList.remove('show');
+}
 
-// ===================================
+// CONTACT FORM DEMO
+function sendMessage(event) {
+  event.preventDefault();
+  document.getElementById('contactStatus').textContent =
+    'Terima kasih! Formulir ini masih berupa demo dan belum terhubung ke layanan pengiriman pesan.';
+  event.target.reset();
+}
+
 // INITIALIZE
-// ===================================
-
 renderArticles();
-renderQuestion();
-renderContractTemplates();
-
+renderIssues();
 </script>
 
 </body>
